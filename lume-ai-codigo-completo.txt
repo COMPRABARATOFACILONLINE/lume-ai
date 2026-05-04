@@ -1,0 +1,3552 @@
+==============================================
+  CÓDIGO COMPLETO - SITE LUME.AI (LOVABLE)
+  Data: 03/05/2026 23:04
+  Total: 22 arquivos
+==============================================
+
+
+================================================================
+  ARQUIVO: src/routes/index.tsx
+================================================================
+
+import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import {
+  Bot,
+  Check,
+  Clock,
+  Shield,
+  Sparkles,
+  TrendingUp,
+  Users,
+  Zap,
+  Calculator,
+  CreditCard,
+  QrCode,
+  Flame,
+  Snowflake,
+  Sun,
+  Gift,
+  Copy,
+  Heart,
+  Crown,
+  MessageCircle,
+  Instagram,
+  Facebook,
+  Linkedin,
+  Youtube,
+  Music2,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { ProvaViva } from "@/components/ProvaViva";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { FloatingControls } from "@/components/FloatingControls";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+
+import { CaptureForm } from "@/components/CaptureForm";
+import { PageTracker } from "@/components/PageTracker";
+import { SmartHeadline } from "@/components/SmartHeadline";
+import { ExitIntentPopup } from "@/components/ExitIntentPopup";
+import { ChatWidget } from "@/components/ChatWidget";
+import { useI18n } from "@/lib/i18n";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "LUME.AI — Automatize seu WhatsApp com Inteligência Artificial" },
+      {
+        name: "description",
+        content:
+          "Atendimento 24h no WhatsApp com IA. Responda clientes em segundos, venda mais e nunca perca uma mensagem. Teste grátis por 7 dias.",
+      },
+      { property: "og:title", content: "LUME.AI — Automatize seu WhatsApp com IA" },
+      {
+        property: "og:description",
+        content:
+          "Atendimento 24h no WhatsApp com IA. Teste grátis por 7 dias, sem cartão de crédito.",
+      },
+    ],
+  }),
+  component: LumeLanding,
+});
+
+/* Links de pagamento — Stripe (cartão) e Mercado Pago (Pix/cartão BR) */
+type PlanKey = "basic" | "pro" | "premium";
+const PAY_LINKS: Record<PlanKey, { stripe: string; mp: string }> = {
+  basic: {
+    stripe: "https://buy.stripe.com/eVq9AT0P21dnefQ8E2grS06",
+    mp: "https://mpago.la/1T9GnSP",
+  },
+  pro: {
+    stripe: "https://buy.stripe.com/cNi28r69m3lv0p06vUgrS07",
+    mp: "https://mpago.la/23UcX36",
+  },
+  premium: {
+    stripe: "https://buy.stripe.com/9B6aEX2Xag8hgnY4nMgrS08",
+    mp: "https://mpago.la/1NgVm2q",
+  },
+};
+
+function LumeLanding() {
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <Header />
+      <Hero />
+      <HowItWorks />
+      <Demo />
+      <LumeProfeta />
+      <ROICalculator />
+      <PriceComparison />
+      <section className="mx-auto max-w-2xl px-4 py-16">
+        <CaptureForm />
+      </section>
+      <Plans />
+      <PresentSystem />
+      <Community />
+      <Guarantee />
+      <FAQ />
+      <FinalCTA />
+      <Footer />
+      <FloatingControls />
+      <ProvaViva />
+      <PageTracker />
+      <ExitIntentPopup />
+      <ChatWidget />
+    </div>
+  );
+}
+
+/* ---------------- Header ---------------- */
+function Header() {
+  const { t } = useI18n();
+  return (
+    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+        <a href="#top" className="flex items-center gap-2">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--gradient-primary)] text-white">
+            <Sparkles className="h-5 w-5" />
+          </div>
+          <span className="text-xl font-bold tracking-tight">LUME.AI</span>
+        </a>
+        <nav className="hidden gap-6 text-sm font-medium text-muted-foreground md:flex">
+          <a href="#como-funciona" className="hover:text-foreground">{t("nav_how")}</a>
+          <a href="#planos" className="hover:text-foreground">{t("nav_plans")}</a>
+          <a href="#comunidade" className="hover:text-foreground">{t("nav_community")}</a>
+          <a href="#faq" className="hover:text-foreground">{t("nav_faq")}</a>
+        </nav>
+        <div className="flex items-center gap-2">
+          <a
+            href="/fundador"
+            title="Área do Fundador (acesso restrito)"
+            aria-label="Área do Fundador"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[oklch(0.75_0.15_85)] bg-gradient-to-br from-[oklch(0.85_0.18_85)] to-[oklch(0.65_0.18_75)] text-white shadow-sm transition hover:scale-110"
+          >
+            <Crown className="h-4 w-4" />
+          </a>
+          <LanguageSwitcher />
+          <a href="#planos" className="hidden sm:block">
+            <Button size="sm" className="bg-primary hover:bg-primary/90">{t("nav_start")}</Button>
+          </a>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+/* ---------------- Hero ---------------- */
+function Hero() {
+  const { t } = useI18n();
+  const [count, setCount] = useState(5247);
+  useEffect(() => {
+    const id = setInterval(() => setCount((c) => c + Math.floor(Math.random() * 3) + 1), 2500);
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <section
+      id="top"
+      className="relative overflow-hidden"
+      style={{ background: "var(--gradient-hero)" }}
+    >
+      <div className="mx-auto max-w-6xl px-4 py-20 text-center text-white md:py-28">
+        <div className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm backdrop-blur">
+          <Sparkles className="h-4 w-4" />
+          {t("hero_badge")}
+        </div>
+
+        <SmartHeadline
+          initial={
+            <>
+              {t("hero_title_1")}{" "}
+              <span className="bg-gradient-to-r from-[oklch(0.85_0.18_152)] to-[oklch(0.95_0.15_152)] bg-clip-text text-transparent">
+                {t("hero_title_2")}
+              </span>{" "}
+              {t("hero_title_3")}
+            </>
+          }
+        />
+
+        <p className="mx-auto mt-6 max-w-2xl text-lg text-white/80 md:text-xl">
+          {t("hero_sub")}
+        </p>
+
+        {/* Contador ao vivo */}
+        <div className="mx-auto mt-8 inline-flex items-center gap-3 rounded-full border border-[oklch(0.85_0.18_152)]/40 bg-[oklch(0.18_0.03_165)]/40 px-5 py-2.5 backdrop-blur">
+          <span className="relative flex h-2.5 w-2.5">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[oklch(0.85_0.18_152)] opacity-75"></span>
+            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[oklch(0.85_0.18_152)]"></span>
+          </span>
+          <span className="text-xs font-bold uppercase tracking-wider text-[oklch(0.85_0.18_152)]">
+            {t("live_now")}
+          </span>
+          <span className="text-sm">
+            <strong className="text-lg font-bold text-white">{count.toLocaleString("pt-BR")}</strong>{" "}
+            <span className="text-white/80">{t("live_counter")}</span>
+          </span>
+        </div>
+
+        <div className="mx-auto mt-8 max-w-md">
+          <a href="#planos" className="block">
+            <Button
+              size="lg"
+              className="h-16 w-full bg-primary text-lg font-bold shadow-[var(--shadow-elegant)] transition active:scale-95 hover:scale-[1.03] hover:bg-primary/90 hover:shadow-2xl"
+            >
+              {t("hero_cta_trial")} →
+            </Button>
+          </a>
+        </div>
+
+        {/* Garantia destacada acima da dobra */}
+        <div className="mx-auto mt-6 inline-flex items-center gap-2 rounded-xl border-2 border-[oklch(0.85_0.18_152)]/50 bg-[oklch(0.85_0.18_152)]/10 px-4 py-2 backdrop-blur">
+          <Shield className="h-5 w-5 text-[oklch(0.85_0.18_152)]" />
+          <span className="text-sm font-semibold text-white">{t("hero_guarantee")} — 100% do dinheiro de volta</span>
+        </div>
+
+        <p className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-white/70">
+          <span className="flex items-center gap-1.5"><Check className="h-4 w-4" /> {t("hero_no_card")}</span>
+          <span className="flex items-center gap-1.5"><Check className="h-4 w-4" /> {t("hero_cancel")}</span>
+        </p>
+
+        <div className="mx-auto mt-14 grid max-w-4xl grid-cols-2 gap-6 md:grid-cols-4">
+          {[
+            { icon: Clock, label: t("h_24h") },
+            { icon: Zap, label: t("h_seconds") },
+            { icon: Bot, label: t("h_gpt") },
+            { icon: Shield, label: t("h_data") },
+          ].map((item) => (
+            <div
+              key={item.label}
+              className="rounded-xl border border-white/15 bg-white/5 p-4 backdrop-blur"
+            >
+              <item.icon className="mx-auto h-6 w-6 text-[oklch(0.85_0.18_152)]" />
+              <p className="mt-2 text-sm font-medium">{item.label}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- Como funciona ---------------- */
+function HowItWorks() {
+  const { t } = useI18n();
+  const steps = [
+    { n: "1", title: t("how_1_t"), desc: t("how_1_d") },
+    { n: "2", title: t("how_2_t"), desc: t("how_2_d") },
+    { n: "3", title: t("how_3_t"), desc: t("how_3_d") },
+  ];
+  return (
+    <section id="como-funciona" className="mx-auto max-w-6xl px-4 py-20">
+      <div className="text-center">
+        <h2 className="text-3xl font-bold md:text-4xl">{t("how_title")}</h2>
+        <p className="mt-3 text-muted-foreground">{t("how_sub")}</p>
+      </div>
+      <div className="mt-12 grid gap-6 md:grid-cols-3">
+        {steps.map((s) => (
+          <div
+            key={s.n}
+            className="rounded-2xl border border-border bg-card p-7 shadow-[var(--shadow-soft)]"
+          >
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--gradient-primary)] text-xl font-bold text-white">
+              {s.n}
+            </div>
+            <h3 className="mt-5 text-xl font-semibold">{s.title}</h3>
+            <p className="mt-2 text-muted-foreground">{s.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- Demo ---------------- */
+function Demo() {
+  const { t } = useI18n();
+  const messages = [
+    { from: "client", text: "Oi, vocês estão atendendo agora?" },
+    { from: "bot", text: "Olá! 👋 Estamos sim, 24 horas. Como posso te ajudar?" },
+    { from: "client", text: "Quero saber o preço do serviço" },
+    { from: "bot", text: "Claro! Temos 3 planos: Básico R$97, Profissional R$197 e Premium R$397. Quer que eu te explique cada um?" },
+    { from: "client", text: "Quero o Profissional" },
+    { from: "bot", text: "Ótima escolha! ✅ Já abri seu cadastro. Vou te mandar o link de pagamento agora." },
+  ];
+  return (
+    <section className="bg-muted/40 py-20">
+      <div className="mx-auto max-w-6xl px-4">
+        <div className="grid items-center gap-10 md:grid-cols-2">
+          <div>
+            <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+              {t("demo_badge")}
+            </span>
+            <h2 className="mt-3 text-3xl font-bold md:text-4xl">{t("demo_title")}</h2>
+            <p className="mt-4 text-muted-foreground">{t("demo_sub")}</p>
+            <ul className="mt-6 space-y-3">
+              {[t("demo_b1"), t("demo_b2"), t("demo_b3")].map((b) => (
+                <li key={b} className="flex items-start gap-2">
+                  <Check className="mt-0.5 h-5 w-5 text-primary" />
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="rounded-2xl bg-[oklch(0.18_0.03_165)] p-4 shadow-[var(--shadow-elegant)]">
+            <div className="rounded-xl bg-[oklch(0.94_0.01_150)] p-4">
+              <div className="mb-3 flex items-center gap-2 border-b border-border pb-2">
+                <div className="h-9 w-9 rounded-full bg-[var(--gradient-primary)]" />
+                <div>
+                  <p className="text-sm font-semibold text-foreground">LUME.AI</p>
+                  <p className="text-xs text-primary">online</p>
+                </div>
+              </div>
+              <div className="space-y-2">
+                {messages.map((m, i) => (
+                  <div
+                    key={i}
+                    className={`flex ${m.from === "bot" ? "justify-end" : "justify-start"}`}
+                  >
+                    <div
+                      className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm ${
+                        m.from === "bot"
+                          ? "rounded-tr-sm bg-[oklch(0.88_0.12_152)] text-[oklch(0.18_0.03_165)]"
+                          : "rounded-tl-sm bg-white text-foreground"
+                      }`}
+                    >
+                      {m.text}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- Calculadora ROI ---------------- */
+function ROICalculator() {
+  const { t } = useI18n();
+  const [msgs, setMsgs] = useState(100);
+  const [ticket, setTicket] = useState(150);
+  const conv = 0.15;
+  const extraVendas = Math.round(msgs * conv);
+  const ganhoMes = extraVendas * ticket;
+
+  return (
+    <section className="mx-auto max-w-6xl px-4 py-20">
+      <div className="rounded-3xl border border-border bg-card p-8 shadow-[var(--shadow-soft)] md:p-12">
+        <div className="text-center">
+          <Calculator className="mx-auto h-10 w-10 text-primary" />
+          <h2 className="mt-3 text-3xl font-bold md:text-4xl">{t("roi_title")}</h2>
+          <p className="mt-3 text-muted-foreground">{t("roi_sub")}</p>
+        </div>
+
+        <div className="mt-10 grid gap-8 md:grid-cols-2">
+          <div className="space-y-6">
+            <div>
+              <label className="flex justify-between text-sm font-semibold">
+                <span>{t("roi_msgs")}</span>
+                <span className="text-primary">{msgs}</span>
+              </label>
+              <input
+                type="range"
+                min={10}
+                max={500}
+                value={msgs}
+                onChange={(e) => setMsgs(Number(e.target.value))}
+                className="mt-3 w-full accent-[oklch(0.62_0.17_152)]"
+              />
+            </div>
+            <div>
+              <label className="flex justify-between text-sm font-semibold">
+                <span>{t("roi_ticket")}</span>
+                <span className="text-primary">R$ {ticket}</span>
+              </label>
+              <input
+                type="range"
+                min={20}
+                max={2000}
+                step={10}
+                value={ticket}
+                onChange={(e) => setTicket(Number(e.target.value))}
+                className="mt-3 w-full accent-[oklch(0.62_0.17_152)]"
+              />
+            </div>
+          </div>
+
+          <div
+            className="rounded-2xl p-8 text-white"
+            style={{ background: "var(--gradient-primary)" }}
+          >
+            <p className="text-sm uppercase tracking-wider opacity-80">{t("roi_can_earn")}</p>
+            <p className="mt-2 text-5xl font-bold">
+              R$ {ganhoMes.toLocaleString("pt-BR")}
+            </p>
+            <p className="mt-1 text-sm opacity-90">{t("roi_per_month")}</p>
+            <hr className="my-5 border-white/20" />
+            <p className="text-sm opacity-90">
+              {t("roi_estimate")} <strong>{extraVendas}</strong> {t("roi_lost")}
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- Comparativo ---------------- */
+function PriceComparison() {
+  const { t } = useI18n();
+  return (
+    <section className="bg-muted/40 py-20">
+      <div className="mx-auto max-w-5xl px-4">
+        <div className="text-center">
+          <h2 className="text-3xl font-bold md:text-4xl">{t("cmp_title")}</h2>
+          <p className="mt-3 text-muted-foreground">{t("cmp_sub")}</p>
+        </div>
+        <div className="relative mt-10 grid gap-6 md:grid-cols-2">
+          {/* SEM LUME — perda */}
+          <div className="rounded-2xl border-2 border-destructive/40 bg-destructive/5 p-8">
+            <div className="inline-flex items-center gap-2 rounded-full bg-destructive/15 px-3 py-1 text-xs font-bold text-destructive">
+              ❌ {t("cmp_loss")}
+            </div>
+            <Users className="mt-4 h-10 w-10 text-destructive/70" />
+            <h3 className="mt-4 text-xl font-semibold">{t("cmp_human")}</h3>
+            <p className="mt-2 text-4xl font-bold text-destructive">R$ 2.000<span className="text-base font-normal text-muted-foreground">{t("cmp_month")}</span></p>
+            <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
+              <li>{t("cmp_h1")}</li>
+              <li>{t("cmp_h2")}</li>
+              <li>{t("cmp_h3")}</li>
+              <li>{t("cmp_h4")}</li>
+            </ul>
+          </div>
+
+          {/* Badge VS no meio */}
+          <div className="pointer-events-none absolute left-1/2 top-1/2 z-10 hidden -translate-x-1/2 -translate-y-1/2 md:block">
+            <div className="rounded-full border-4 border-background bg-foreground px-4 py-2 text-xs font-black tracking-wider text-background shadow-2xl">
+              {t("cmp_vs")}
+            </div>
+          </div>
+
+          {/* COM LUME — ganho */}
+          <div
+            className="relative rounded-2xl border-2 border-primary p-8 text-white shadow-[var(--shadow-elegant)] md:scale-105"
+            style={{ background: "var(--gradient-primary)" }}
+          >
+            <div className="inline-flex items-center gap-2 rounded-full bg-white/20 px-3 py-1 text-xs font-bold">
+              ✅ {t("cmp_win")}
+            </div>
+            <Bot className="mt-4 h-10 w-10" />
+            <h3 className="mt-4 text-xl font-semibold">LUME.AI</h3>
+            <p className="mt-2 text-4xl font-bold">R$ 97<span className="text-base font-normal opacity-80">{t("cmp_month")}</span></p>
+            <ul className="mt-5 space-y-2 text-sm">
+              <li>{t("cmp_l1")}</li>
+              <li>{t("cmp_l2")}</li>
+              <li>{t("cmp_l3")}</li>
+              <li>{t("cmp_l4")}</li>
+            </ul>
+          </div>
+        </div>
+        <p className="mt-8 text-center text-xl font-bold">
+          {t("cmp_save")} <span className="rounded-lg bg-primary/15 px-3 py-1 text-primary">{t("cmp_save_value")}</span>
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- Planos ---------------- */
+function Plans() {
+  const { t } = useI18n();
+  const plans: Array<{ key: PlanKey; name: string; price: string; desc: string; features: string[]; highlight: boolean }> = [
+    {
+      key: "basic",
+      name: t("plan_basic"),
+      price: "97",
+      desc: t("plan_basic_desc"),
+      features: [t("f_b1"), t("f_b2"), t("f_b3"), t("f_b4")],
+      highlight: false,
+    },
+    {
+      key: "pro",
+      name: t("plan_pro"),
+      price: "197",
+      desc: t("plan_pro_desc"),
+      features: [t("f_p1"), t("f_p2"), t("f_p3"), t("f_p4"), t("f_p5")],
+      highlight: true,
+    },
+    {
+      key: "premium",
+      name: t("plan_premium"),
+      price: "397",
+      desc: t("plan_premium_desc"),
+      features: [t("f_pr1"), t("f_pr2"), t("f_pr3"), t("f_pr4"), t("f_pr5")],
+      highlight: false,
+    },
+  ];
+
+  return (
+    <section id="planos" className="mx-auto max-w-6xl px-4 py-20">
+      <div className="text-center">
+        <h2 className="text-3xl font-bold md:text-4xl">{t("plans_title")}</h2>
+        <p className="mt-3 text-muted-foreground">
+          {t("plans_sub_1")} <strong>{t("plans_sub_2")}</strong>{t("plans_sub_3")}
+        </p>
+      </div>
+
+      <div className="mt-12 grid items-stretch gap-6 md:grid-cols-3">
+        {plans.map((p) => (
+          <div
+            key={p.key}
+            className={`relative flex flex-col rounded-2xl border p-7 ${
+              p.highlight
+                ? "border-primary bg-card shadow-[var(--shadow-elegant)] md:scale-105"
+                : "border-border bg-card shadow-[var(--shadow-soft)]"
+            }`}
+          >
+            {p.highlight && (
+              <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">
+                {t("plans_most")}
+              </span>
+            )}
+            <h3 className="text-xl font-bold">{p.name}</h3>
+            <p className="mt-1 text-sm text-muted-foreground">{p.desc}</p>
+            <div className="mt-5 flex items-baseline gap-1">
+              <span className="text-2xl font-semibold">R$</span>
+              <span className="text-5xl font-bold">{p.price}</span>
+              <span className="text-muted-foreground">{t("cmp_month")}</span>
+            </div>
+            <ul className="mt-6 flex-1 space-y-3 text-sm">
+              {p.features.map((f) => (
+                <li key={f} className="flex items-start gap-2">
+                  <Check className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                  <span>{f}</span>
+                </li>
+              ))}
+            </ul>
+
+            <p className="mt-6 text-center text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              {t("pay_choose")}
+            </p>
+            <div className="mt-3 grid gap-2">
+              <a href={PAY_LINKS[p.key].stripe} target="_blank" rel="noopener noreferrer" className="block">
+                <Button
+                  size="lg"
+                  className={`h-12 w-full text-base font-semibold ${
+                    p.highlight ? "bg-primary hover:bg-primary/90" : "bg-foreground text-background hover:bg-foreground/90"
+                  }`}
+                >
+                  <CreditCard className="h-4 w-4" /> {t("pay_card")}
+                </Button>
+              </a>
+              <a href={PAY_LINKS[p.key].mp} target="_blank" rel="noopener noreferrer" className="block">
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="h-12 w-full border-2 border-primary text-base font-semibold text-primary hover:bg-primary/10"
+                >
+                  <QrCode className="h-4 w-4" /> {t("pay_pix")}
+                </Button>
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- Garantia ---------------- */
+function Guarantee() {
+  const { t } = useI18n();
+  return (
+    <section className="mx-auto max-w-4xl px-4 py-20">
+      <div className="flex flex-col items-center gap-6 rounded-3xl border-2 border-primary/30 bg-primary/5 p-10 text-center">
+        <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[var(--gradient-primary)] text-white shadow-[var(--shadow-elegant)]">
+          <Shield className="h-10 w-10" />
+        </div>
+        <h2 className="text-3xl font-bold md:text-4xl">{t("guarantee_title")}</h2>
+        <p className="max-w-2xl text-lg text-muted-foreground">
+          {t("guarantee_text_1")}{" "}
+          <strong className="text-foreground">{t("guarantee_text_2")}</strong>
+          {t("guarantee_text_3")}
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- FAQ ---------------- */
+function FAQ() {
+  const { t } = useI18n();
+  const items = [
+    { q: t("faq_1_q"), a: t("faq_1_a") },
+    { q: t("faq_2_q"), a: t("faq_2_a") },
+    { q: t("faq_3_q"), a: t("faq_3_a") },
+    { q: t("faq_4_q"), a: t("faq_4_a") },
+    { q: t("faq_5_q"), a: t("faq_5_a") },
+    { q: t("faq_6_q"), a: t("faq_6_a") },
+    { q: t("faq_7_q"), a: t("faq_7_a") },
+  ];
+  return (
+    <section id="faq" className="bg-muted/40 py-20">
+      <div className="mx-auto max-w-3xl px-4">
+        <div className="text-center">
+          <h2 className="text-3xl font-bold md:text-4xl">{t("faq_title")}</h2>
+          <p className="mt-3 text-muted-foreground">{t("faq_sub")}</p>
+        </div>
+        <Accordion type="single" collapsible className="mt-10">
+          {items.map((i, idx) => (
+            <AccordionItem key={idx} value={`item-${idx}`} className="border-border">
+              <AccordionTrigger className="text-left text-base font-semibold">
+                {i.q}
+              </AccordionTrigger>
+              <AccordionContent className="text-muted-foreground">{i.a}</AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- CTA Final ---------------- */
+function FinalCTA() {
+  const { t } = useI18n();
+  return (
+    <section className="px-4 py-20" style={{ background: "var(--gradient-hero)" }}>
+      <div className="mx-auto max-w-3xl text-center text-white">
+        <h2 className="text-3xl font-bold md:text-5xl">{t("final_title")}</h2>
+        <p className="mx-auto mt-5 max-w-xl text-lg text-white/80">{t("final_sub")}</p>
+        <div className="mx-auto mt-8 max-w-md">
+          <a href="#planos">
+            <Button size="lg" className="h-14 w-full bg-primary text-base font-semibold hover:bg-primary/90">
+              {t("hero_cta_plans")}
+            </Button>
+          </a>
+        </div>
+        <p className="mt-6 flex items-center justify-center gap-2 text-sm text-white/70">
+          <TrendingUp className="h-4 w-4" /> {t("final_msgs")}
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- Lume IA Profeta (Lead temperature) ---------------- */
+function LumeProfeta() {
+  const [msg, setMsg] = useState("");
+
+  const score = (() => {
+    if (!msg.trim()) return null;
+    const t = msg.toLowerCase();
+    let s = 0;
+    const hot = ["quero comprar", "comprar", "fechar", "pagamento", "preço", "preco", "valor", "quanto custa", "vou levar", "pix", "cartão", "cartao", "agora", "hoje", "urgente"];
+    const warm = ["interessado", "informação", "informacao", "como funciona", "me explica", "gostei", "tem desconto", "parcelar", "duvida", "dúvida"];
+    const cold = ["só olhando", "so olhando", "depois", "talvez", "futuro", "pesquisando", "comparando"];
+    hot.forEach((w) => t.includes(w) && (s += 35));
+    warm.forEach((w) => t.includes(w) && (s += 18));
+    cold.forEach((w) => t.includes(w) && (s -= 15));
+    if (t.length > 60) s += 10;
+    if (t.includes("?")) s += 8;
+    return Math.max(0, Math.min(100, s + 25));
+  })();
+
+  const cat =
+    score === null
+      ? null
+      : score >= 65
+        ? { label: "QUENTE 🔥", color: "oklch(0.62 0.22 28)", icon: Flame, advice: "Lead pronto pra fechar! A LUME envia link de pagamento na hora." }
+        : score >= 35
+          ? { label: "MORNO ☀️", color: "oklch(0.75 0.18 75)", icon: Sun, advice: "Cliente curioso. A LUME nutre com benefícios e converte aos poucos." }
+          : { label: "FRIO ❄️", color: "oklch(0.65 0.12 230)", icon: Snowflake, advice: "Lead distante. A LUME guarda o contato e reaquece com promoções depois." };
+
+  return (
+    <section className="bg-muted/40 py-20">
+      <div className="mx-auto max-w-5xl px-4">
+        <div className="text-center">
+          <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+            🔮 EXCLUSIVO LUME
+          </span>
+          <h2 className="mt-3 text-3xl font-bold md:text-4xl">Lume IA Profeta</h2>
+          <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
+            Cole uma mensagem real de cliente abaixo e veja a IA prever na hora se ele vai comprar.
+            <strong className="text-foreground"> Nenhum concorrente entrega isso.</strong>
+          </p>
+        </div>
+
+        <div className="mt-10 grid items-start gap-6 md:grid-cols-2">
+          <div className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
+            <label className="text-sm font-semibold">Cole a mensagem do cliente:</label>
+            <textarea
+              value={msg}
+              onChange={(e) => setMsg(e.target.value)}
+              placeholder="Ex: Oi, quanto custa o plano profissional? Quero fechar hoje!"
+              rows={5}
+              className="mt-3 w-full resize-none rounded-xl border border-border bg-background p-4 text-sm outline-none focus:border-primary"
+            />
+            <div className="mt-3 flex flex-wrap gap-2">
+              {[
+                "Quanto custa? Quero comprar agora!",
+                "Estou só olhando, talvez depois.",
+                "Como funciona o plano profissional?",
+              ].map((ex) => (
+                <button
+                  key={ex}
+                  onClick={() => setMsg(ex)}
+                  className="rounded-full border border-border bg-muted px-3 py-1 text-xs hover:border-primary"
+                >
+                  {ex.length > 32 ? ex.slice(0, 30) + "…" : ex}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div
+            className="rounded-2xl p-8 text-white transition-all"
+            style={{
+              background: cat
+                ? `linear-gradient(135deg, ${cat.color}, oklch(0.18 0.03 165))`
+                : "var(--gradient-hero)",
+            }}
+          >
+            {!cat && (
+              <div className="flex h-full flex-col items-center justify-center text-center text-white/70">
+                <Bot className="h-12 w-12" />
+                <p className="mt-4 text-sm">Aguardando mensagem para profetizar…</p>
+              </div>
+            )}
+            {cat && (
+              <>
+                <div className="flex items-center gap-3">
+                  <cat.icon className="h-10 w-10" />
+                  <div>
+                    <p className="text-sm uppercase tracking-wider opacity-80">Lead classificado:</p>
+                    <p className="text-2xl font-bold">{cat.label}</p>
+                  </div>
+                </div>
+                <div className="mt-6">
+                  <div className="flex justify-between text-sm font-semibold">
+                    <span>Probabilidade de compra</span>
+                    <span>{score}%</span>
+                  </div>
+                  <div className="mt-2 h-3 w-full overflow-hidden rounded-full bg-white/20">
+                    <div
+                      className="h-full rounded-full bg-white transition-all duration-500"
+                      style={{ width: `${score}%` }}
+                    />
+                  </div>
+                </div>
+                <p className="mt-6 rounded-xl bg-black/20 p-4 text-sm leading-relaxed">
+                  💡 <strong>Recomendação da LUME:</strong> {cat.advice}
+                </p>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- Sistema de Presente Viral ---------------- */
+function PresentSystem() {
+  const [copied, setCopied] = useState(false);
+  const [code, setCode] = useState("AMIGO");
+  useEffect(() => {
+    setCode("AMIGO" + Math.random().toString(36).slice(2, 6).toUpperCase());
+  }, []);
+  const link = `https://getlume.ai/?presente=${code}`;
+
+  const copy = () => {
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText(link);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+  };
+
+  const share = () => {
+    const msg = encodeURIComponent(
+      `🎁 Te dei 7 dias grátis na LUME.AI! É a IA que atende WhatsApp 24h e fecha vendas sozinha. Usa meu link: ${link}`,
+    );
+    if (typeof window !== "undefined") {
+      window.open(`https://wa.me/?text=${msg}`, "_blank");
+    }
+  };
+
+  return (
+    <section className="mx-auto max-w-5xl px-4 py-20">
+      <div className="overflow-hidden rounded-3xl border-2 border-primary/30 bg-card shadow-[var(--shadow-elegant)]">
+        <div className="grid gap-8 md:grid-cols-2">
+          <div className="p-10">
+            <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+              <Gift className="h-4 w-4" /> NOVIDADE EXCLUSIVA
+            </div>
+            <h2 className="mt-4 text-3xl font-bold md:text-4xl">
+              Presenteie um amigo com <span className="text-primary">7 dias grátis</span>
+            </h2>
+            <p className="mt-4 text-muted-foreground">
+              Conhece alguém que vive perdendo cliente no WhatsApp? Manda o link mágico abaixo e
+              dê uma semana inteira de LUME.AI <strong className="text-foreground">de presente</strong>.
+              Sem pegadinha, sem cobrança no amigo.
+            </p>
+            <ul className="mt-5 space-y-2 text-sm">
+              {[
+                "Você ganha 1 mês grátis quando o amigo virar cliente",
+                "Ele ganha 7 dias completos sem pagar nada",
+                "Cancela quando quiser, sem multa",
+              ].map((b) => (
+                <li key={b} className="flex items-start gap-2">
+                  <Heart className="mt-0.5 h-4 w-4 text-primary" />
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="bg-[var(--gradient-hero)] p-10 text-white">
+            <p className="text-sm uppercase tracking-wider opacity-80">Seu link de presente:</p>
+            <div className="mt-3 flex items-center gap-2 rounded-xl bg-white/10 p-3 backdrop-blur">
+              <code className="flex-1 truncate text-sm">{link}</code>
+              <button
+                onClick={copy}
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/20 transition hover:bg-white/30"
+                aria-label="Copiar link"
+              >
+                {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+              </button>
+            </div>
+            {copied && <p className="mt-2 text-xs text-[oklch(0.85_0.18_152)]">✓ Link copiado!</p>}
+
+            <Button
+              onClick={share}
+              size="lg"
+              className="mt-5 h-14 w-full bg-[#25D366] text-base font-semibold text-white hover:bg-[#1fa855]"
+            >
+              📱 Enviar pro amigo no WhatsApp
+            </Button>
+            <p className="mt-4 text-center text-xs text-white/70">
+              Código gerado: <strong>{code}</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+/* ---------------- Comunidade VIP no WhatsApp ---------------- */
+function Community() {
+  const { t } = useI18n();
+  const groupLink = "https://chat.whatsapp.com/"; // Sr. Luiz: troque pelo link real do grupo
+  return (
+    <section id="comunidade" className="bg-muted/40 py-20">
+      <div className="mx-auto max-w-5xl px-4">
+        <div className="overflow-hidden rounded-3xl border-2 border-primary/30 bg-card shadow-[var(--shadow-elegant)]">
+          <div className="grid items-stretch gap-0 md:grid-cols-2">
+            {/* Lado esquerdo — texto */}
+            <div className="p-10 md:p-12">
+              <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+                <Users className="h-4 w-4" /> {t("community_badge")}
+              </div>
+              <h2 className="mt-4 text-3xl font-bold leading-tight md:text-4xl">
+                {t("community_title_1")}{" "}
+                <span className="text-primary">{t("community_title_2")}</span>
+              </h2>
+              <p className="mt-4 text-muted-foreground">{t("community_sub")}</p>
+              <ul className="mt-6 space-y-3 text-sm">
+                {[t("community_b1"), t("community_b2"), t("community_b3"), t("community_b4")].map(
+                  (b) => (
+                    <li key={b} className="flex items-start gap-2">
+                      <Check className="mt-0.5 h-5 w-5 text-primary" />
+                      <span>{b}</span>
+                    </li>
+                  ),
+                )}
+              </ul>
+            </div>
+
+            {/* Lado direito — CTA */}
+            <div
+              className="flex flex-col justify-center p-10 text-white md:p-12"
+              style={{ background: "var(--gradient-hero)" }}
+            >
+              <MessageCircle className="h-12 w-12 text-[oklch(0.85_0.18_152)]" />
+              <p className="mt-4 text-2xl font-bold leading-tight">
+                {t("community_cta_title")}
+              </p>
+              <p className="mt-2 text-sm text-white/80">{t("community_cta_sub")}</p>
+              <a href={groupLink} target="_blank" rel="noopener noreferrer" className="mt-6 block">
+                <Button
+                  size="lg"
+                  className="h-14 w-full bg-[#25D366] text-base font-semibold text-white shadow-lg transition active:scale-95 hover:scale-[1.03] hover:bg-[#1fa855]"
+                >
+                  📱 {t("community_cta_btn")}
+                </Button>
+              </a>
+              <p className="mt-3 text-center text-xs text-white/60">{t("community_cta_note")}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+function Footer() {
+  const { t } = useI18n();
+  const socials = [
+    { icon: Instagram, label: "Instagram", href: "#" },
+    { icon: Facebook, label: "Facebook", href: "#" },
+    { icon: Linkedin, label: "LinkedIn", href: "#" },
+    { icon: Youtube, label: "YouTube", href: "#" },
+    { icon: Music2, label: "TikTok", href: "#" },
+  ];
+  return (
+    <footer className="border-t border-border bg-background">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-4">
+        <div className="md:col-span-2">
+          <div className="flex items-center gap-2">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--gradient-primary)] text-white">
+              <Sparkles className="h-5 w-5" />
+            </div>
+            <span className="text-xl font-bold">LUME.AI</span>
+          </div>
+          <p className="mt-3 max-w-sm text-sm text-muted-foreground">
+            {t("footer_about")}
+          </p>
+
+          {/* Redes sociais */}
+          <div className="mt-5">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              {t("footer_follow")}
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {socials.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.label}
+                  title={s.label}
+                  className="group flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-card text-muted-foreground transition hover:scale-110 hover:border-primary hover:bg-primary hover:text-primary-foreground hover:shadow-[var(--shadow-soft)]"
+                >
+                  <s.icon className="h-5 w-5" />
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h4 className="text-sm font-semibold">{t("footer_contact")}</h4>
+          <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+            <li>contato@getlume.ai</li>
+            <li className="text-muted-foreground/60">(11) 94183-5690</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 className="text-sm font-semibold">{t("footer_links")}</h4>
+          <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+            <li><a href="#como-funciona" className="hover:text-foreground">{t("nav_how")}</a></li>
+            <li><a href="#planos" className="hover:text-foreground">{t("nav_plans")}</a></li>
+            <li><a href="#comunidade" className="hover:text-foreground">{t("nav_community")}</a></li>
+            <li><a href="#faq" className="hover:text-foreground">{t("nav_faq")}</a></li>
+          </ul>
+
+          {/* Botão grande e destacado da Área do Fundador */}
+          <a href="/fundador" className="mt-5 block">
+            <div className="group flex items-center gap-3 rounded-xl border-2 border-[oklch(0.75_0.15_85)] bg-gradient-to-br from-[oklch(0.85_0.18_85)] to-[oklch(0.65_0.18_75)] p-4 shadow-lg transition hover:scale-105">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/20 backdrop-blur">
+                <Crown className="h-5 w-5 text-white" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-bold text-white">👑 Área do Fundador</p>
+                <p className="text-xs text-white/90">Seu acesso exclusivo</p>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div className="border-t border-border py-5 text-center text-xs text-muted-foreground">
+        © {new Date().getFullYear()} LUME.AI — {t("footer_rights")}
+      </div>
+    </footer>
+  );
+}
+
+
+================================================================
+  ARQUIVO: src/routes/__root.tsx
+================================================================
+
+import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
+
+import appCss from "../styles.css?url";
+import { I18nProvider } from "@/lib/i18n";
+
+function NotFoundComponent() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+      <div className="max-w-md text-center">
+        <h1 className="text-7xl font-bold text-foreground">404</h1>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <p className="mt-2 text-sm text-muted-foreground">
+          The page you're looking for doesn't exist or has been moved.
+        </p>
+        <div className="mt-6">
+          <Link
+            to="/"
+            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+          >
+            Go home
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export const Route = createRootRoute({
+  head: () => ({
+    meta: [
+      { charSet: "utf-8" },
+      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { title: "Lovable App" },
+      { name: "description", content: "Pixel Perfect Pixels creates websites from screenshots, implementing exact visual designs." },
+      { name: "author", content: "Lovable" },
+      { property: "og:title", content: "Lovable App" },
+      { property: "og:description", content: "Pixel Perfect Pixels creates websites from screenshots, implementing exact visual designs." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "Lovable App" },
+      { name: "twitter:description", content: "Pixel Perfect Pixels creates websites from screenshots, implementing exact visual designs." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/7f2f969a-7651-4b30-96e7-91675dede66b/id-preview-565ef911--89efdfbd-7bd4-4585-95b6-c5f295171688.lovable.app-1777332136061.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/7f2f969a-7651-4b30-96e7-91675dede66b/id-preview-565ef911--89efdfbd-7bd4-4585-95b6-c5f295171688.lovable.app-1777332136061.png" },
+    ],
+    links: [
+      {
+        rel: "stylesheet",
+        href: appCss,
+      },
+    ],
+  }),
+  shellComponent: RootShell,
+  component: RootComponent,
+  notFoundComponent: NotFoundComponent,
+});
+
+function RootShell({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <head>
+        <HeadContent />
+      </head>
+      <body>
+        {children}
+        <Scripts />
+      </body>
+    </html>
+  );
+}
+
+function RootComponent() {
+  return (
+    <I18nProvider>
+      <Outlet />
+    </I18nProvider>
+  );
+}
+
+
+================================================================
+  ARQUIVO: src/routes/login.tsx
+================================================================
+
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { supabase } from "@/integrations/supabase/client";
+import { Lock } from "lucide-react";
+
+export const Route = createFileRoute("/login")({
+  head: () => ({ meta: [{ title: "Entrar — LUME.AI" }] }),
+  component: LoginPage,
+});
+
+function LoginPage() {
+  const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [senha, setSenha] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [modo, setModo] = useState<"login" | "cadastro">("login");
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
+
+    if (modo === "cadastro") {
+      const { error: err } = await supabase.auth.signUp({
+        email,
+        password: senha,
+        options: { emailRedirectTo: window.location.origin + "/painel" },
+      });
+      setLoading(false);
+      if (err) {
+        setError(err.message);
+        return;
+      }
+      setError("Cadastro feito! Verifique seu email para ativar.");
+      return;
+    }
+
+    const { error: err } = await supabase.auth.signInWithPassword({ email, password: senha });
+    setLoading(false);
+    if (err) {
+      setError("Email ou senha errados");
+      return;
+    }
+    navigate({ to: "/painel" });
+  }
+
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+      <div className="w-full max-w-md rounded-2xl border border-border bg-card p-8 shadow-[var(--shadow-soft)]">
+        <div className="mb-6 text-center">
+          <div className="mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--gradient-primary)] text-white">
+            <Lock className="h-6 w-6" />
+          </div>
+          <h1 className="text-2xl font-bold">Painel LUME.AI</h1>
+          <p className="mt-1 text-sm text-muted-foreground">Acesso restrito</p>
+        </div>
+        <form onSubmit={handleSubmit} className="space-y-3">
+          <Input
+            type="email"
+            placeholder="Seu email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+          <Input
+            type="password"
+            placeholder="Senha"
+            value={senha}
+            onChange={(e) => setSenha(e.target.value)}
+            required
+            minLength={6}
+          />
+          {error && <p className="text-sm text-destructive">{error}</p>}
+          <Button type="submit" disabled={loading} className="h-12 w-full font-bold">
+            {loading ? "Aguarde..." : modo === "login" ? "Entrar" : "Cadastrar"}
+          </Button>
+          <button
+            type="button"
+            onClick={() => setModo(modo === "login" ? "cadastro" : "login")}
+            className="w-full text-center text-xs text-muted-foreground hover:text-foreground"
+          >
+            {modo === "login" ? "Criar conta de admin" : "Já tenho conta"}
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+}
+
+
+================================================================
+  ARQUIVO: src/routes/painel.tsx
+================================================================
+
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { supabase } from "@/integrations/supabase/client";
+import { Download, LogOut, Users, MousePointerClick, Eye, MessageCircle } from "lucide-react";
+
+export const Route = createFileRoute("/painel")({
+  head: () => ({ meta: [{ title: "Painel — LUME.AI" }] }),
+  component: PainelPage,
+});
+
+interface Lead {
+  id: string;
+  nome: string;
+  whatsapp: string;
+  origem: string | null;
+  created_at: string;
+}
+
+interface Evento {
+  id: string;
+  tipo: string;
+  session_id: string | null;
+  created_at: string;
+}
+
+function PainelPage() {
+  const navigate = useNavigate();
+  const [loading, setLoading] = useState(true);
+  const [leads, setLeads] = useState<Lead[]>([]);
+  const [eventos, setEventos] = useState<Evento[]>([]);
+  const [unauthorized, setUnauthorized] = useState(false);
+
+  useEffect(() => {
+    (async () => {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) {
+        navigate({ to: "/login" });
+        return;
+      }
+
+      const [{ data: ld, error: e1 }, { data: ev }] = await Promise.all([
+        supabase.from("leads").select("*").order("created_at", { ascending: false }).limit(500),
+        supabase.from("eventos").select("*").order("created_at", { ascending: false }).limit(1000),
+      ]);
+
+      if (e1 && e1.code === "42501") {
+        setUnauthorized(true);
+        setLoading(false);
+        return;
+      }
+
+      setLeads(ld || []);
+      setEventos(ev || []);
+      setLoading(false);
+    })();
+  }, [navigate]);
+
+  async function logout() {
+    await supabase.auth.signOut();
+    navigate({ to: "/login" });
+  }
+
+  function exportCSV() {
+    const head = "Nome,WhatsApp,Origem,Data\n";
+    const rows = leads
+      .map((l) =>
+        `"${l.nome}","${l.whatsapp}","${l.origem || ""}","${new Date(l.created_at).toLocaleString("pt-BR")}"`
+      )
+      .join("\n");
+    const blob = new Blob([head + rows], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `leads-lume-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  if (loading) {
+    return <div className="flex min-h-screen items-center justify-center">Carregando...</div>;
+  }
+
+  if (unauthorized) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background px-4">
+        <div className="max-w-md rounded-2xl border border-border bg-card p-8 text-center">
+          <h1 className="text-2xl font-bold">Acesso negado</h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Sua conta ainda não tem permissão de admin. Peça pra liberar.
+          </p>
+          <Button onClick={logout} variant="outline" className="mt-4">Sair</Button>
+        </div>
+      </div>
+    );
+  }
+
+  // Métricas
+  const visitas = eventos.filter((e) => e.tipo === "pagina_vista").length;
+  const cliquesWa = eventos.filter((e) => e.tipo === "clicou_whatsapp").length;
+  const cliquesPag = eventos.filter((e) => e.tipo === "clicou_pagamento").length;
+  const sessoes = new Set(eventos.map((e) => e.session_id).filter(Boolean)).size;
+
+  return (
+    <div className="min-h-screen bg-background">
+      <header className="border-b border-border bg-card">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+          <h1 className="text-xl font-bold">Painel LUME.AI</h1>
+          <div className="flex gap-2">
+            <Button onClick={exportCSV} variant="outline" size="sm">
+              <Download className="mr-2 h-4 w-4" /> Baixar Excel
+            </Button>
+            <Button onClick={logout} variant="ghost" size="sm">
+              <LogOut className="mr-2 h-4 w-4" /> Sair
+            </Button>
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-6xl space-y-8 px-4 py-8">
+        {/* Métricas */}
+        <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-4">
+          <Card icon={<Users className="h-5 w-5" />} label="Leads" value={leads.length} color="primary" />
+          <Card icon={<Eye className="h-5 w-5" />} label="Visitas" value={visitas} />
+          <Card icon={<MousePointerClick className="h-5 w-5" />} label="Visitantes únicos" value={sessoes} />
+          <Card icon={<MessageCircle className="h-5 w-5" />} label="Cliques WhatsApp" value={cliquesWa} />
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Card icon={<MousePointerClick className="h-5 w-5" />} label="Cliques pagamento" value={cliquesPag} />
+          <Card
+            icon={<Users className="h-5 w-5" />}
+            label="Conversão (lead/visita)"
+            value={visitas > 0 ? `${((leads.length / visitas) * 100).toFixed(1)}%` : "—"}
+          />
+        </div>
+
+        {/* Leads */}
+        <section className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
+          <h2 className="mb-4 text-lg font-bold">Leads capturados ({leads.length})</h2>
+          {leads.length === 0 ? (
+            <p className="text-sm text-muted-foreground">Nenhum lead ainda.</p>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead className="border-b border-border text-left text-xs uppercase text-muted-foreground">
+                  <tr>
+                    <th className="py-2 pr-4">Nome</th>
+                    <th className="py-2 pr-4">WhatsApp</th>
+                    <th className="py-2 pr-4">Origem</th>
+                    <th className="py-2">Quando</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {leads.map((l) => (
+                    <tr key={l.id} className="border-b border-border/50">
+                      <td className="py-2 pr-4 font-medium">{l.nome}</td>
+                      <td className="py-2 pr-4">
+                        <a
+                          href={`https://wa.me/${l.whatsapp.replace(/\D/g, "")}`}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-primary hover:underline"
+                        >
+                          {l.whatsapp}
+                        </a>
+                      </td>
+                      <td className="py-2 pr-4 text-muted-foreground">{l.origem || "—"}</td>
+                      <td className="py-2 text-muted-foreground">
+                        {new Date(l.created_at).toLocaleString("pt-BR")}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+
+        {/* Eventos recentes */}
+        <section className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
+          <h2 className="mb-4 text-lg font-bold">Atividades recentes</h2>
+          {eventos.length === 0 ? (
+            <p className="text-sm text-muted-foreground">Nenhum evento ainda.</p>
+          ) : (
+            <ul className="space-y-1 text-sm">
+              {eventos.slice(0, 30).map((ev) => (
+                <li key={ev.id} className="flex justify-between border-b border-border/30 py-1">
+                  <span className="font-mono text-xs">{ev.tipo}</span>
+                  <span className="text-xs text-muted-foreground">
+                    {new Date(ev.created_at).toLocaleString("pt-BR")}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </main>
+    </div>
+  );
+}
+
+function Card({
+  icon,
+  label,
+  value,
+  color,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  value: number | string;
+  color?: "primary";
+}) {
+  return (
+    <div
+      className={`rounded-2xl border p-5 ${
+        color === "primary"
+          ? "border-primary bg-[var(--gradient-primary)] text-white"
+          : "border-border bg-card"
+      }`}
+    >
+      <div className="flex items-center gap-2 text-sm opacity-80">
+        {icon}
+        {label}
+      </div>
+      <p className="mt-2 text-3xl font-bold">{value}</p>
+    </div>
+  );
+}
+
+
+================================================================
+  ARQUIVO: src/routes/fundador.tsx
+================================================================
+
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import {
+  Crown,
+  Gift,
+  Plus,
+  Trash2,
+  Copy,
+  Check,
+  ArrowLeft,
+  Heart,
+  Sparkles,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+export const Route = createFileRoute("/fundador")({
+  head: () => ({
+    meta: [
+      { title: "Área do Fundador — LUME.AI" },
+      { name: "description", content: "Acesso vitalício do fundador para presentear filhos e amigos." },
+      { name: "robots", content: "noindex, nofollow" },
+    ],
+  }),
+  component: FundadorPage,
+});
+
+type Presente = {
+  id: string;
+  nome: string;
+  whatsapp: string;
+  tipo: "vitalicio" | "anual" | "mensal";
+  criadoEm: string;
+  ativo: boolean;
+};
+
+const STORAGE_KEY = "lume-fundador-presentes";
+
+function FundadorPage() {
+  const [autenticado, setAutenticado] = useState(false);
+  const [senha, setSenha] = useState("");
+  const [erro, setErro] = useState("");
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const auth = sessionStorage.getItem("lume-fundador-auth");
+      if (auth === "luiz-carvalho-fundador") setAutenticado(true);
+    }
+  }, []);
+
+  const entrar = () => {
+    // Senha simples local (Sr. Luiz pode trocar depois)
+    if (senha.trim() === "Re850856!") {
+      sessionStorage.setItem("lume-fundador-auth", "luiz-carvalho-fundador");
+      setAutenticado(true);
+      setErro("");
+    } else {
+      setErro("Senha incorreta. Tente novamente.");
+    }
+  };
+
+  if (!autenticado) {
+    return (
+      <div
+        className="flex min-h-screen items-center justify-center px-4"
+        style={{ background: "var(--gradient-hero)" }}
+      >
+        <div className="w-full max-w-md rounded-2xl bg-card p-8 shadow-[var(--shadow-elegant)]">
+          <div className="text-center">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--gradient-primary)] text-white">
+              <Crown className="h-8 w-8" />
+            </div>
+            <h1 className="mt-4 text-2xl font-bold">Área do Fundador</h1>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Acesso restrito · Sr. Luiz Carvalho
+            </p>
+          </div>
+
+          <div className="mt-6 space-y-3">
+            <input
+              type="password"
+              value={senha}
+              onChange={(e) => setSenha(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && entrar()}
+              placeholder="Digite sua senha de fundador"
+              className="w-full rounded-xl border border-border bg-background p-4 text-base outline-none focus:border-primary"
+            />
+            {erro && <p className="text-xs text-destructive">{erro}</p>}
+            <Button
+              onClick={entrar}
+              size="lg"
+              className="h-12 w-full bg-primary text-base font-semibold hover:bg-primary/90"
+            >
+              Entrar
+            </Button>
+            <p className="rounded-lg bg-muted p-3 text-center text-xs text-muted-foreground">
+              🔐 Acesso restrito · Sr. Luiz Carvalho
+            </p>
+          </div>
+
+          <div className="mt-6 text-center">
+            <Link to="/" className="text-xs text-muted-foreground hover:text-primary">
+              ← Voltar para o site
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return <PainelFundador />;
+}
+
+function PainelFundador() {
+  const [presentes, setPresentes] = useState<Presente[]>([]);
+  const [nome, setNome] = useState("");
+  const [whatsapp, setWhatsapp] = useState("");
+  const [tipo, setTipo] = useState<Presente["tipo"]>("vitalicio");
+  const [copiadoId, setCopiadoId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          setPresentes(JSON.parse(saved));
+        } catch {
+          // ignora
+        }
+      }
+    }
+  }, []);
+
+  const salvar = (lista: Presente[]) => {
+    setPresentes(lista);
+    if (typeof window !== "undefined") {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+    }
+  };
+
+  const adicionar = () => {
+    if (!nome.trim()) return;
+    const novo: Presente = {
+      id: Math.random().toString(36).slice(2, 10),
+      nome: nome.trim(),
+      whatsapp: whatsapp.trim(),
+      tipo,
+      criadoEm: new Date().toISOString(),
+      ativo: true,
+    };
+    salvar([novo, ...presentes]);
+    setNome("");
+    setWhatsapp("");
+  };
+
+  const cancelar = (id: string) => {
+    salvar(presentes.map((p) => (p.id === id ? { ...p, ativo: false } : p)));
+  };
+
+  const reativar = (id: string) => {
+    salvar(presentes.map((p) => (p.id === id ? { ...p, ativo: true } : p)));
+  };
+
+  const remover = (id: string) => {
+    salvar(presentes.filter((p) => p.id !== id));
+  };
+
+  const enviarWhatsapp = (p: Presente) => {
+    const numero = p.whatsapp.replace(/\D/g, "");
+    const link = `https://getlume.ai/?presente=${p.id.toUpperCase()}`;
+    const tipoLabel =
+      p.tipo === "vitalicio" ? "VITALÍCIO (pra sempre!)" : p.tipo === "anual" ? "1 ano completo" : "1 mês";
+    const msg = encodeURIComponent(
+      `🎁 ${p.nome}, isso é um presente meu pra você!\n\nLiberei seu acesso ${tipoLabel} na LUME.AI — a IA que atende WhatsApp 24h e fecha vendas sozinha.\n\nÉ só clicar: ${link}\n\nAbraço! 💙`,
+    );
+    if (typeof window !== "undefined") {
+      window.open(numero ? `https://wa.me/55${numero}?text=${msg}` : `https://wa.me/?text=${msg}`, "_blank");
+    }
+  };
+
+  const copiarLink = (p: Presente) => {
+    const link = `https://getlume.ai/?presente=${p.id.toUpperCase()}`;
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText(link);
+      setCopiadoId(p.id);
+      setTimeout(() => setCopiadoId(null), 2000);
+    }
+  };
+
+  const sair = () => {
+    if (typeof window !== "undefined") {
+      sessionStorage.removeItem("lume-fundador-auth");
+      window.location.href = "/";
+    }
+  };
+
+  const ativos = presentes.filter((p) => p.ativo).length;
+
+  return (
+    <div className="min-h-screen bg-muted/30">
+      {/* Topo */}
+      <div style={{ background: "var(--gradient-hero)" }} className="text-white">
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-6">
+          <Link to="/" className="flex items-center gap-2 text-sm text-white/80 hover:text-white">
+            <ArrowLeft className="h-4 w-4" /> Voltar ao site
+          </Link>
+          <button onClick={sair} className="text-sm text-white/80 hover:text-white">
+            Sair
+          </button>
+        </div>
+        <div className="mx-auto max-w-5xl px-4 pb-12">
+          <div className="flex items-center gap-4">
+            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 backdrop-blur">
+              <Crown className="h-8 w-8 text-[oklch(0.85_0.18_152)]" />
+            </div>
+            <div>
+              <p className="text-sm uppercase tracking-wider opacity-80">Bem-vindo,</p>
+              <h1 className="text-3xl font-bold">Sr. Luiz Carvalho</h1>
+              <p className="mt-1 text-sm opacity-80">
+                Fundador da LUME.AI · Acesso vitalício
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-3">
+            <div className="rounded-xl bg-white/10 p-4 backdrop-blur">
+              <p className="text-xs uppercase opacity-80">Total de presentes</p>
+              <p className="mt-1 text-3xl font-bold">{presentes.length}</p>
+            </div>
+            <div className="rounded-xl bg-white/10 p-4 backdrop-blur">
+              <p className="text-xs uppercase opacity-80">Ativos agora</p>
+              <p className="mt-1 text-3xl font-bold">{ativos}</p>
+            </div>
+            <div className="rounded-xl bg-white/10 p-4 backdrop-blur">
+              <p className="text-xs uppercase opacity-80">Cancelados</p>
+              <p className="mt-1 text-3xl font-bold">{presentes.length - ativos}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-5xl px-4 py-10">
+        {/* Formulário novo presente */}
+        <div className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
+          <h2 className="flex items-center gap-2 text-xl font-bold">
+            <Gift className="h-5 w-5 text-primary" /> Presentear alguém especial
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Preencha os dados e mande o presente direto pelo WhatsApp.
+          </p>
+
+          <div className="mt-5 grid gap-3 md:grid-cols-2">
+            <input
+              value={nome}
+              onChange={(e) => setNome(e.target.value)}
+              placeholder="Nome (ex: João - meu filho)"
+              className="rounded-xl border border-border bg-background p-3 text-sm outline-none focus:border-primary"
+            />
+            <input
+              value={whatsapp}
+              onChange={(e) => setWhatsapp(e.target.value)}
+              placeholder="WhatsApp (opcional, ex: 11 99999-9999)"
+              className="rounded-xl border border-border bg-background p-3 text-sm outline-none focus:border-primary"
+            />
+            <select
+              value={tipo}
+              onChange={(e) => setTipo(e.target.value as Presente["tipo"])}
+              className="rounded-xl border border-border bg-background p-3 text-sm outline-none focus:border-primary md:col-span-2"
+            >
+              <option value="vitalicio">🌟 Vitalício (pra sempre — recomendado pra família)</option>
+              <option value="anual">📅 1 ano completo</option>
+              <option value="mensal">📆 1 mês</option>
+            </select>
+          </div>
+
+          <Button
+            onClick={adicionar}
+            disabled={!nome.trim()}
+            size="lg"
+            className="mt-4 h-12 w-full bg-primary text-base font-semibold hover:bg-primary/90 sm:w-auto"
+          >
+            <Plus className="h-4 w-4" /> Criar presente
+          </Button>
+        </div>
+
+        {/* Lista de presenteados */}
+        <div className="mt-8">
+          <h2 className="flex items-center gap-2 text-xl font-bold">
+            <Heart className="h-5 w-5 text-primary" /> Pessoas presenteadas
+          </h2>
+
+          {presentes.length === 0 ? (
+            <div className="mt-4 rounded-2xl border-2 border-dashed border-border bg-card/50 p-10 text-center">
+              <Sparkles className="mx-auto h-10 w-10 text-muted-foreground" />
+              <p className="mt-3 text-muted-foreground">
+                Nenhum presente ainda. Que tal começar pelos seus filhos? 💙
+              </p>
+            </div>
+          ) : (
+            <ul className="mt-4 space-y-3">
+              {presentes.map((p) => (
+                <li
+                  key={p.id}
+                  className={`rounded-2xl border p-5 shadow-[var(--shadow-soft)] ${
+                    p.ativo ? "border-border bg-card" : "border-border bg-muted/50 opacity-60"
+                  }`}
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="text-lg font-bold">{p.nome}</h3>
+                        <span
+                          className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
+                            p.ativo
+                              ? "bg-primary/10 text-primary"
+                              : "bg-muted-foreground/20 text-muted-foreground"
+                          }`}
+                        >
+                          {p.ativo ? "Ativo" : "Cancelado"}
+                        </span>
+                        <span className="rounded-full bg-muted px-2 py-0.5 text-xs">
+                          {p.tipo === "vitalicio" ? "🌟 Vitalício" : p.tipo === "anual" ? "📅 1 ano" : "📆 1 mês"}
+                        </span>
+                      </div>
+                      {p.whatsapp && (
+                        <p className="mt-1 text-sm text-muted-foreground">📱 {p.whatsapp}</p>
+                      )}
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        Criado em {new Date(p.criadoEm).toLocaleDateString("pt-BR")} · Código: {p.id.toUpperCase()}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap gap-2">
+                      {p.ativo && (
+                        <>
+                          <Button
+                            onClick={() => enviarWhatsapp(p)}
+                            size="sm"
+                            className="bg-[#25D366] text-white hover:bg-[#1fa855]"
+                          >
+                            📱 Enviar
+                          </Button>
+                          <Button
+                            onClick={() => copiarLink(p)}
+                            size="sm"
+                            variant="outline"
+                          >
+                            {copiadoId === p.id ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+                            {copiadoId === p.id ? " Copiado" : " Copiar link"}
+                          </Button>
+                          <Button
+                            onClick={() => cancelar(p.id)}
+                            size="sm"
+                            variant="outline"
+                            className="border-destructive/30 text-destructive hover:bg-destructive/10"
+                          >
+                            Cancelar
+                          </Button>
+                        </>
+                      )}
+                      {!p.ativo && (
+                        <>
+                          <Button onClick={() => reativar(p.id)} size="sm" variant="outline">
+                            Reativar
+                          </Button>
+                          <Button
+                            onClick={() => remover(p.id)}
+                            size="sm"
+                            variant="outline"
+                            className="border-destructive/30 text-destructive hover:bg-destructive/10"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        <div className="mt-10 rounded-xl bg-card/50 p-4 text-center text-xs text-muted-foreground">
+          💙 Os presentes ficam salvos no seu navegador. Para guardar pra sempre numa nuvem segura,
+          podemos ativar o Lovable Cloud quando o senhor quiser.
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
+================================================================
+  ARQUIVO: src/router.tsx
+================================================================
+
+import { createRouter, useRouter } from "@tanstack/react-router";
+import { routeTree } from "./routeTree.gen";
+
+function DefaultErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+  const router = useRouter();
+
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+      <div className="max-w-md text-center">
+        <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-destructive/10">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="h-8 w-8 text-destructive"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth={2}
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"
+            />
+          </svg>
+        </div>
+        <h1 className="text-2xl font-bold tracking-tight text-foreground">Something went wrong</h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          An unexpected error occurred. Please try again.
+        </p>
+        {import.meta.env.DEV && error.message && (
+          <pre className="mt-4 max-h-40 overflow-auto rounded-md bg-muted p-3 text-left font-mono text-xs text-destructive">
+            {error.message}
+          </pre>
+        )}
+        <div className="mt-6 flex items-center justify-center gap-3">
+          <button
+            onClick={() => {
+              router.invalidate();
+              reset();
+            }}
+            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+          >
+            Try again
+          </button>
+          <a
+            href="/"
+            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+          >
+            Go home
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export const getRouter = () => {
+  const router = createRouter({
+    routeTree,
+    context: {},
+    scrollRestoration: true,
+    defaultPreloadStaleTime: 0,
+    defaultErrorComponent: DefaultErrorComponent,
+  });
+
+  return router;
+};
+
+
+================================================================
+  ARQUIVO: src/styles.css
+================================================================
+
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.99 0.005 150);
+  --foreground: oklch(0.18 0.03 165);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.03 165);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.03 165);
+  --primary: oklch(0.62 0.17 152);
+  --primary-foreground: oklch(1 0 0);
+  --primary-glow: oklch(0.72 0.18 152);
+  --secondary: oklch(0.96 0.02 150);
+  --secondary-foreground: oklch(0.25 0.05 165);
+  --muted: oklch(0.96 0.015 150);
+  --muted-foreground: oklch(0.5 0.02 165);
+  --accent: oklch(0.72 0.18 152);
+  --accent-foreground: oklch(1 0 0);
+  --gradient-primary: linear-gradient(135deg, oklch(0.62 0.17 152), oklch(0.72 0.18 152));
+  --gradient-hero: linear-gradient(135deg, oklch(0.18 0.03 165) 0%, oklch(0.25 0.05 160) 100%);
+  --shadow-elegant: 0 20px 50px -15px oklch(0.62 0.17 152 / 0.35);
+  --shadow-soft: 0 4px 20px -4px oklch(0.18 0.03 165 / 0.08);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.929 0.013 255.508);
+  --input: oklch(0.929 0.013 255.508);
+  --ring: oklch(0.704 0.04 256.788);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+.dark {
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+
+================================================================
+  ARQUIVO: src/lib/i18n.tsx
+================================================================
+
+import { createContext, useContext, useEffect, useState, ReactNode } from "react";
+
+export type Lang = "pt" | "en" | "es";
+
+type Dict = Record<string, string>;
+
+const translations: Record<Lang, Dict> = {
+  pt: {
+    nav_how: "Como funciona",
+    nav_plans: "Planos",
+    nav_faq: "Perguntas",
+    nav_start: "Começar agora",
+    hero_badge: "🔥 Vagas limitadas — atendimento liberado este mês",
+    hero_title_1: "Quantos clientes você",
+    hero_title_2: "perdeu hoje",
+    hero_title_3: "por demorar a responder no WhatsApp?",
+    hero_sub: "Cada mensagem sem resposta pode custar de R$ 200 a R$ 2.000 em vendas perdidas. A LUME.AI responde em segundos, 24h por dia, e fecha vendas pra você — mesmo enquanto você dorme.",
+    hero_cta_trial: "Começar 7 dias grátis",
+    hero_cta_account: "Criar conta grátis agora",
+    hero_cta_plans: "Ver planos",
+    hero_no_card: "Sem cartão de crédito",
+    hero_cancel: "Cancela quando quiser",
+    hero_guarantee: "Garantia de 30 dias",
+    h_24h: "Atende 24h por dia",
+    h_seconds: "Responde em segundos",
+    h_gpt: "IA com GPT-4",
+    h_data: "Dados protegidos",
+    how_title: "Como funciona",
+    how_sub: "Em 3 passos simples seu atendimento fica no automático.",
+    how_1_t: "Conecte seu WhatsApp",
+    how_1_d: "Em 2 minutos você liga seu número à LUME.AI. Sem instalar nada no celular.",
+    how_2_t: "Configure sua IA",
+    how_2_d: "Conta pra IA o que sua empresa faz. Ela aprende seu jeito e seu cardápio/serviços.",
+    how_3_t: "Pronto, ela atende sozinha",
+    how_3_d: "A IA responde, tira dúvidas, marca horários e te chama só quando for venda fechada.",
+    demo_badge: "VEJA EM AÇÃO",
+    demo_title: "Veja como sua IA conversa com o cliente",
+    demo_sub: "Olha só uma conversa de verdade que a LUME.AI faz sozinha. Ela entende, responde e ainda fecha a venda — tudo sem você precisar pegar no celular.",
+    demo_b1: "Responde no tom da sua empresa",
+    demo_b2: "Não some, não esquece, não dorme",
+    demo_b3: "Você recebe um aviso só quando precisa",
+    roi_title: "Calcule quanto você pode ganhar",
+    roi_sub: "Mexa nos números abaixo e veja quanto a LUME.AI pode trazer de volta pro seu bolso.",
+    roi_msgs: "Mensagens que você recebe por dia",
+    roi_ticket: "Valor médio de cada venda (R$)",
+    roi_can_earn: "Você pode ganhar até",
+    roi_per_month: "a mais por mês",
+    roi_estimate: "Estimativa baseada em recuperar",
+    roi_lost: "vendas que você perderia por demorar pra responder.",
+    cmp_title: "Compare com um atendente humano",
+    cmp_sub: "A LUME.AI custa menos que um café por dia.",
+    cmp_human: "Atendente humano",
+    cmp_month: "/mês",
+    cmp_h1: "❌ Trabalha só 8 horas por dia",
+    cmp_h2: "❌ Folga aos finais de semana",
+    cmp_h3: "❌ Pode adoecer ou faltar",
+    cmp_h4: "❌ Demora pra responder",
+    cmp_l1: "✅ Atende 24 horas por dia",
+    cmp_l2: "✅ Funciona todo dia, sem folga",
+    cmp_l3: "✅ Nunca falta, nunca cansa",
+    cmp_l4: "✅ Responde em segundos",
+    cmp_save: "💰 Você economiza até",
+    cmp_save_value: "R$ 1.903 por mês",
+    plans_title: "Escolha seu plano",
+    plans_sub_1: "Todos os planos começam com",
+    plans_sub_2: "7 dias grátis",
+    plans_sub_3: ". Sem cartão de crédito.",
+    plans_most: "MAIS ESCOLHIDO",
+    plan_basic: "Básico",
+    plan_basic_desc: "Ideal pra começar e testar",
+    plan_pro: "Profissional",
+    plan_pro_desc: "O mais escolhido",
+    plan_premium: "Premium",
+    plan_premium_desc: "Pra quem quer escalar",
+    f_b1: "1 número de WhatsApp",
+    f_b2: "Até 1.000 mensagens/mês",
+    f_b3: "Respostas com IA",
+    f_b4: "Suporte por e-mail",
+    f_p1: "3 números de WhatsApp",
+    f_p2: "Mensagens ilimitadas",
+    f_p3: "Agenda automática",
+    f_p4: "Relatórios completos",
+    f_p5: "Suporte por WhatsApp",
+    f_pr1: "Números ilimitados",
+    f_pr2: "Mensagens ilimitadas",
+    f_pr3: "IA personalizada",
+    f_pr4: "Integração com sistemas",
+    f_pr5: "Suporte prioritário 24h",
+    pay_card: "Pagar com cartão",
+    pay_pix: "Pagar com Pix",
+    pay_choose: "Escolha como pagar:",
+    guarantee_title: "Garantia de 30 dias",
+    guarantee_text_1: "Se em 30 dias você não gostar ou achar que não vale a pena,",
+    guarantee_text_2: "devolvemos 100% do seu dinheiro",
+    guarantee_text_3: ". Sem perguntas, sem complicação. O risco é todo nosso.",
+    faq_title: "Perguntas frequentes",
+    faq_sub: "Tudo o que você precisa saber antes de começar.",
+    faq_1_q: "Preciso entender de tecnologia pra usar?",
+    faq_1_a: "Não! A LUME.AI foi feita pra ser simples. Em 5 minutos você configura tudo. E se travar, nosso suporte te ajuda no WhatsApp.",
+    faq_2_q: "Posso cancelar quando quiser?",
+    faq_2_a: "Sim. Sem multa, sem fidelidade. Cancela com 1 clique e pronto.",
+    faq_3_q: "Meu WhatsApp pode ser banido?",
+    faq_3_a: "Não. Usamos a API oficial do WhatsApp Business, totalmente liberada e segura.",
+    faq_4_q: "A IA realmente entende meus clientes?",
+    faq_4_a: "Sim! Usamos a tecnologia mais avançada (GPT-4). Ela entende português perfeitamente, gírias e até erros de digitação.",
+    faq_5_q: "Quanto tempo demora pra começar?",
+    faq_5_a: "Em 5 minutos seu WhatsApp já está atendendo sozinho. É só conectar e configurar.",
+    faq_6_q: "Vocês têm suporte em português?",
+    faq_6_a: "Sim! Somos uma empresa brasileira. Atendemos por WhatsApp, e-mail e telefone.",
+    faq_7_q: "E se eu quiser que um humano atenda em algum momento?",
+    faq_7_a: "Você pode assumir a conversa a qualquer momento. A IA passa a bola pra você quando precisar.",
+    final_title: "Pronto pra automatizar seu WhatsApp?",
+    final_sub: "Comece grátis hoje. Sem cartão, sem fidelidade, com garantia de 30 dias.",
+    final_msgs: "Mais de 5.000 mensagens automatizadas todos os dias",
+    footer_about: "Automação de WhatsApp com Inteligência Artificial pra empresas brasileiras.",
+    footer_contact: "Contato",
+    footer_links: "Links",
+    footer_rights: "Todos os direitos reservados",
+    btn_top: "Voltar ao topo",
+    btn_dark: "Modo escuro",
+    btn_light: "Modo claro",
+    live_counter: "mensagens atendidas hoje pela LUME.AI",
+    live_now: "AO VIVO",
+    cmp_vs: "VOCÊ ESCOLHE",
+    cmp_loss: "Você perde dinheiro todo mês",
+    cmp_win: "Você ganha tempo e vendas",
+    nav_community: "Comunidade",
+    community_badge: "COMUNIDADE EXCLUSIVA",
+    community_title_1: "Faça parte da",
+    community_title_2: "Comunidade VIP LUME no WhatsApp",
+    community_sub: "Um grupo fechado, só pra empresários clientes da LUME.AI. Troca de experiências, parcerias, indicações e dicas reais de quem já automatizou o WhatsApp e está vendendo mais.",
+    community_b1: "Networking direto com outros empresários",
+    community_b2: "Trocas de indicações e parcerias entre clientes",
+    community_b3: "Dicas práticas de quem já usa a LUME no dia a dia",
+    community_b4: "Acesso antecipado a novidades e novas funções",
+    community_cta_title: "Entre no grupo VIP agora",
+    community_cta_sub: "Acesso liberado pra clientes LUME.AI. Empresário troca figurinha com empresário — é onde o ouro acontece.",
+    community_cta_btn: "Entrar na Comunidade VIP",
+    community_cta_note: "Grupo moderado • Sem spam • Só conteúdo de valor",
+    footer_follow: "Siga a LUME nas redes",
+  },
+  en: {
+    nav_how: "How it works",
+    nav_plans: "Plans",
+    nav_faq: "FAQ",
+    nav_start: "Start now",
+    hero_badge: "🔥 Limited spots — onboarding open this month",
+    hero_title_1: "How many customers did you",
+    hero_title_2: "lose today",
+    hero_title_3: "for being slow to reply on WhatsApp?",
+    hero_sub: "Every unanswered message can cost you $40 to $400 in lost sales. LUME.AI replies in seconds, 24/7, and closes sales for you — even while you sleep.",
+    hero_cta_trial: "Start 7-day free trial",
+    hero_cta_account: "Create free account",
+    hero_cta_plans: "View plans",
+    hero_no_card: "No credit card",
+    hero_cancel: "Cancel anytime",
+    hero_guarantee: "30-day guarantee",
+    h_24h: "Replies 24/7",
+    h_seconds: "Answers in seconds",
+    h_gpt: "Powered by GPT-4",
+    h_data: "Data protected",
+    how_title: "How it works",
+    how_sub: "In 3 simple steps your customer service goes on autopilot.",
+    how_1_t: "Connect your WhatsApp",
+    how_1_d: "In 2 minutes you link your number to LUME.AI. Nothing to install on your phone.",
+    how_2_t: "Set up your AI",
+    how_2_d: "Tell the AI what your business does. It learns your style, menu and services.",
+    how_3_t: "Done, it replies on its own",
+    how_3_d: "The AI responds, answers questions, books appointments and only calls you when there's a closed sale.",
+    demo_badge: "SEE IT IN ACTION",
+    demo_title: "See how your AI talks to customers",
+    demo_sub: "Take a look at a real conversation LUME.AI handles on its own. It understands, responds and even closes the sale — without you ever picking up the phone.",
+    demo_b1: "Replies in your brand voice",
+    demo_b2: "Never disappears, never forgets, never sleeps",
+    demo_b3: "You only get notified when you need to",
+    roi_title: "Calculate how much you can earn",
+    roi_sub: "Move the numbers below and see how much LUME.AI can put back in your pocket.",
+    roi_msgs: "Messages you receive per day",
+    roi_ticket: "Average sale value (R$)",
+    roi_can_earn: "You can earn up to",
+    roi_per_month: "extra per month",
+    roi_estimate: "Estimate based on recovering",
+    roi_lost: "sales you'd lose by replying too slowly.",
+    cmp_title: "Compare with a human agent",
+    cmp_sub: "LUME.AI costs less than a coffee a day.",
+    cmp_human: "Human agent",
+    cmp_month: "/month",
+    cmp_h1: "❌ Works only 8 hours a day",
+    cmp_h2: "❌ Off on weekends",
+    cmp_h3: "❌ May get sick or miss work",
+    cmp_h4: "❌ Slow to reply",
+    cmp_l1: "✅ Replies 24 hours a day",
+    cmp_l2: "✅ Works every day, no days off",
+    cmp_l3: "✅ Never absent, never tired",
+    cmp_l4: "✅ Answers in seconds",
+    cmp_save: "💰 You save up to",
+    cmp_save_value: "R$ 1,903 per month",
+    plans_title: "Choose your plan",
+    plans_sub_1: "All plans start with a",
+    plans_sub_2: "7-day free trial",
+    plans_sub_3: ". No credit card.",
+    plans_most: "MOST POPULAR",
+    plan_basic: "Basic",
+    plan_basic_desc: "Perfect to start and test",
+    plan_pro: "Professional",
+    plan_pro_desc: "Most popular",
+    plan_premium: "Premium",
+    plan_premium_desc: "For those who want to scale",
+    f_b1: "1 WhatsApp number",
+    f_b2: "Up to 1,000 messages/month",
+    f_b3: "AI replies",
+    f_b4: "Email support",
+    f_p1: "3 WhatsApp numbers",
+    f_p2: "Unlimited messages",
+    f_p3: "Auto scheduling",
+    f_p4: "Full reports",
+    f_p5: "WhatsApp support",
+    f_pr1: "Unlimited numbers",
+    f_pr2: "Unlimited messages",
+    f_pr3: "Custom AI",
+    f_pr4: "System integrations",
+    f_pr5: "24/7 priority support",
+    pay_card: "Pay with card",
+    pay_pix: "Pay with Pix",
+    pay_choose: "Choose how to pay:",
+    guarantee_title: "30-day guarantee",
+    guarantee_text_1: "If in 30 days you don't like it or feel it's not worth it,",
+    guarantee_text_2: "we refund 100% of your money",
+    guarantee_text_3: ". No questions, no hassle. The risk is all on us.",
+    faq_title: "Frequently asked questions",
+    faq_sub: "Everything you need to know before getting started.",
+    faq_1_q: "Do I need to be tech-savvy to use it?",
+    faq_1_a: "No! LUME.AI was built to be simple. In 5 minutes you set everything up. If you get stuck, our support helps via WhatsApp.",
+    faq_2_q: "Can I cancel anytime?",
+    faq_2_a: "Yes. No fees, no contracts. Cancel with 1 click and that's it.",
+    faq_3_q: "Can my WhatsApp get banned?",
+    faq_3_a: "No. We use the official WhatsApp Business API, fully approved and safe.",
+    faq_4_q: "Does the AI really understand my customers?",
+    faq_4_a: "Yes! We use the most advanced technology (GPT-4). It understands Portuguese perfectly, slang and even typos.",
+    faq_5_q: "How long does it take to start?",
+    faq_5_a: "In 5 minutes your WhatsApp is replying on its own. Just connect and configure.",
+    faq_6_q: "Do you offer support in Portuguese?",
+    faq_6_a: "Yes! We're a Brazilian company. We support via WhatsApp, email and phone.",
+    faq_7_q: "What if I want a human to take over at some point?",
+    faq_7_a: "You can take over the conversation at any time. The AI hands the ball to you when needed.",
+    final_title: "Ready to automate your WhatsApp?",
+    final_sub: "Start free today. No card, no contract, with a 30-day guarantee.",
+    final_msgs: "Over 5,000 automated messages every day",
+    footer_about: "WhatsApp automation with Artificial Intelligence for Brazilian businesses.",
+    footer_contact: "Contact",
+    footer_links: "Links",
+    footer_rights: "All rights reserved",
+    btn_top: "Back to top",
+    btn_dark: "Dark mode",
+    btn_light: "Light mode",
+    live_counter: "messages handled today by LUME.AI",
+    live_now: "LIVE",
+    cmp_vs: "YOU CHOOSE",
+    cmp_loss: "You lose money every month",
+    cmp_win: "You gain time and sales",
+    nav_community: "Community",
+    community_badge: "EXCLUSIVE COMMUNITY",
+    community_title_1: "Join the",
+    community_title_2: "LUME VIP Community on WhatsApp",
+    community_sub: "A private group only for LUME.AI business customers. Real exchanges, partnerships, referrals and tips from entrepreneurs already automating WhatsApp and selling more.",
+    community_b1: "Direct networking with other business owners",
+    community_b2: "Referrals and partnerships between clients",
+    community_b3: "Practical tips from people already using LUME daily",
+    community_b4: "Early access to news and new features",
+    community_cta_title: "Join the VIP group now",
+    community_cta_sub: "Open to LUME.AI customers. Business owner to business owner — that's where gold happens.",
+    community_cta_btn: "Join the VIP Community",
+    community_cta_note: "Moderated group • No spam • Value only",
+    footer_follow: "Follow LUME on social media",
+  },
+  es: {
+    nav_how: "Cómo funciona",
+    nav_plans: "Planes",
+    nav_faq: "Preguntas",
+    nav_start: "Empezar ahora",
+    hero_badge: "🔥 Plazas limitadas — atención abierta este mes",
+    hero_title_1: "¿Cuántos clientes",
+    hero_title_2: "perdiste hoy",
+    hero_title_3: "por tardar en responder en WhatsApp?",
+    hero_sub: "Cada mensaje sin respuesta puede costarte de $40 a $400 en ventas perdidas. LUME.AI responde en segundos, 24h al día, y cierra ventas por ti — incluso mientras duermes.",
+    hero_cta_trial: "Empezar 7 días gratis",
+    hero_cta_account: "Crear cuenta gratis",
+    hero_cta_plans: "Ver planes",
+    hero_no_card: "Sin tarjeta de crédito",
+    hero_cancel: "Cancela cuando quieras",
+    hero_guarantee: "Garantía de 30 días",
+    h_24h: "Atiende 24h al día",
+    h_seconds: "Responde en segundos",
+    h_gpt: "IA con GPT-4",
+    h_data: "Datos protegidos",
+    how_title: "Cómo funciona",
+    how_sub: "En 3 pasos simples tu atención queda en automático.",
+    how_1_t: "Conecta tu WhatsApp",
+    how_1_d: "En 2 minutos conectas tu número a LUME.AI. Sin instalar nada en el celular.",
+    how_2_t: "Configura tu IA",
+    how_2_d: "Cuéntale a la IA qué hace tu empresa. Aprende tu estilo y tus servicios.",
+    how_3_t: "Listo, atiende sola",
+    how_3_d: "La IA responde, resuelve dudas, agenda y te avisa solo cuando hay venta cerrada.",
+    demo_badge: "VELO EN ACCIÓN",
+    demo_title: "Mira cómo tu IA habla con el cliente",
+    demo_sub: "Mira una conversación real que LUME.AI hace sola. Entiende, responde y cierra la venta — todo sin que tomes el celular.",
+    demo_b1: "Responde con el tono de tu empresa",
+    demo_b2: "No desaparece, no olvida, no duerme",
+    demo_b3: "Te avisa solo cuando lo necesitas",
+    roi_title: "Calcula cuánto puedes ganar",
+    roi_sub: "Mueve los números y mira cuánto LUME.AI puede traer de vuelta a tu bolsillo.",
+    roi_msgs: "Mensajes que recibes por día",
+    roi_ticket: "Valor medio de cada venta (R$)",
+    roi_can_earn: "Puedes ganar hasta",
+    roi_per_month: "extra por mes",
+    roi_estimate: "Estimación basada en recuperar",
+    roi_lost: "ventas que perderías por tardar en responder.",
+    cmp_title: "Compara con un agente humano",
+    cmp_sub: "LUME.AI cuesta menos que un café al día.",
+    cmp_human: "Agente humano",
+    cmp_month: "/mes",
+    cmp_h1: "❌ Trabaja solo 8 horas al día",
+    cmp_h2: "❌ Descansa los fines de semana",
+    cmp_h3: "❌ Puede enfermarse o faltar",
+    cmp_h4: "❌ Tarda en responder",
+    cmp_l1: "✅ Atiende 24 horas al día",
+    cmp_l2: "✅ Funciona todos los días, sin descanso",
+    cmp_l3: "✅ Nunca falta, nunca se cansa",
+    cmp_l4: "✅ Responde en segundos",
+    cmp_save: "💰 Ahorras hasta",
+    cmp_save_value: "R$ 1.903 al mes",
+    plans_title: "Elige tu plan",
+    plans_sub_1: "Todos los planes empiezan con",
+    plans_sub_2: "7 días gratis",
+    plans_sub_3: ". Sin tarjeta de crédito.",
+    plans_most: "MÁS ELEGIDO",
+    plan_basic: "Básico",
+    plan_basic_desc: "Ideal para empezar y probar",
+    plan_pro: "Profesional",
+    plan_pro_desc: "El más elegido",
+    plan_premium: "Premium",
+    plan_premium_desc: "Para quien quiere escalar",
+    f_b1: "1 número de WhatsApp",
+    f_b2: "Hasta 1.000 mensajes/mes",
+    f_b3: "Respuestas con IA",
+    f_b4: "Soporte por correo",
+    f_p1: "3 números de WhatsApp",
+    f_p2: "Mensajes ilimitados",
+    f_p3: "Agenda automática",
+    f_p4: "Reportes completos",
+    f_p5: "Soporte por WhatsApp",
+    f_pr1: "Números ilimitados",
+    f_pr2: "Mensajes ilimitados",
+    f_pr3: "IA personalizada",
+    f_pr4: "Integración con sistemas",
+    f_pr5: "Soporte prioritario 24h",
+    pay_card: "Pagar con tarjeta",
+    pay_pix: "Pagar con Pix",
+    pay_choose: "Elige cómo pagar:",
+    guarantee_title: "Garantía de 30 días",
+    guarantee_text_1: "Si en 30 días no te gusta o crees que no vale la pena,",
+    guarantee_text_2: "te devolvemos el 100% de tu dinero",
+    guarantee_text_3: ". Sin preguntas, sin complicaciones. El riesgo es todo nuestro.",
+    faq_title: "Preguntas frecuentes",
+    faq_sub: "Todo lo que necesitas saber antes de empezar.",
+    faq_1_q: "¿Necesito saber de tecnología para usarlo?",
+    faq_1_a: "¡No! LUME.AI fue hecha para ser simple. En 5 minutos lo configuras todo. Y si te trabas, nuestro soporte te ayuda por WhatsApp.",
+    faq_2_q: "¿Puedo cancelar cuando quiera?",
+    faq_2_a: "Sí. Sin multa, sin fidelidad. Cancela con 1 clic y listo.",
+    faq_3_q: "¿Pueden banearme el WhatsApp?",
+    faq_3_a: "No. Usamos la API oficial de WhatsApp Business, totalmente aprobada y segura.",
+    faq_4_q: "¿La IA realmente entiende a mis clientes?",
+    faq_4_a: "¡Sí! Usamos la tecnología más avanzada (GPT-4). Entiende el español perfectamente, jergas e incluso errores.",
+    faq_5_q: "¿Cuánto tarda en empezar?",
+    faq_5_a: "En 5 minutos tu WhatsApp ya atiende solo. Solo conectar y configurar.",
+    faq_6_q: "¿Tienen soporte en español?",
+    faq_6_a: "¡Sí! Somos una empresa brasileña. Atendemos por WhatsApp, correo y teléfono.",
+    faq_7_q: "¿Y si quiero que un humano atienda en algún momento?",
+    faq_7_a: "Puedes tomar la conversación en cualquier momento. La IA te pasa la pelota cuando lo necesites.",
+    final_title: "¿Listo para automatizar tu WhatsApp?",
+    final_sub: "Empieza gratis hoy. Sin tarjeta, sin fidelidad, con garantía de 30 días.",
+    final_msgs: "Más de 5.000 mensajes automatizados cada día",
+    footer_about: "Automatización de WhatsApp con Inteligencia Artificial para empresas brasileñas.",
+    footer_contact: "Contacto",
+    footer_links: "Enlaces",
+    footer_rights: "Todos los derechos reservados",
+    btn_top: "Volver arriba",
+    btn_dark: "Modo oscuro",
+    btn_light: "Modo claro",
+    live_counter: "mensajes atendidos hoy por LUME.AI",
+    live_now: "EN VIVO",
+    cmp_vs: "TÚ ELIGES",
+    cmp_loss: "Pierdes dinero cada mes",
+    cmp_win: "Ganas tiempo y ventas",
+    nav_community: "Comunidad",
+    community_badge: "COMUNIDAD EXCLUSIVA",
+    community_title_1: "Únete a la",
+    community_title_2: "Comunidad VIP LUME en WhatsApp",
+    community_sub: "Un grupo cerrado, solo para empresarios clientes de LUME.AI. Intercambio de experiencias, alianzas, recomendaciones y consejos reales de quienes ya automatizaron WhatsApp y venden más.",
+    community_b1: "Networking directo con otros empresarios",
+    community_b2: "Recomendaciones y alianzas entre clientes",
+    community_b3: "Consejos prácticos de quienes ya usan LUME a diario",
+    community_b4: "Acceso anticipado a novedades y nuevas funciones",
+    community_cta_title: "Entra al grupo VIP ahora",
+    community_cta_sub: "Acceso para clientes LUME.AI. Empresario con empresario — ahí es donde pasa el oro.",
+    community_cta_btn: "Entrar a la Comunidad VIP",
+    community_cta_note: "Grupo moderado • Sin spam • Solo contenido de valor",
+    footer_follow: "Sigue a LUME en las redes",
+  },
+};
+
+type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: (k: keyof typeof translations.pt) => string };
+const I18nContext = createContext<Ctx | null>(null);
+
+export function I18nProvider({ children }: { children: ReactNode }) {
+  const [lang, setLangState] = useState<Lang>("pt");
+
+  useEffect(() => {
+    const saved = typeof window !== "undefined" ? (localStorage.getItem("lume-lang") as Lang | null) : null;
+    if (saved && ["pt", "en", "es"].includes(saved)) setLangState(saved);
+  }, []);
+
+  const setLang = (l: Lang) => {
+    setLangState(l);
+    if (typeof window !== "undefined") localStorage.setItem("lume-lang", l);
+  };
+
+  const t = (k: keyof typeof translations.pt) => translations[lang][k] ?? translations.pt[k] ?? String(k);
+
+  return <I18nContext.Provider value={{ lang, setLang, t }}>{children}</I18nContext.Provider>;
+}
+
+export function useI18n() {
+  const ctx = useContext(I18nContext);
+  if (!ctx) return { lang: "pt" as Lang, setLang: () => {}, t: (k: string) => translations.pt[k as keyof typeof translations.pt] ?? k };
+  return ctx;
+}
+
+
+================================================================
+  ARQUIVO: src/lib/tracking.ts
+================================================================
+
+import { supabase } from "@/integrations/supabase/client";
+
+const SESSION_KEY = "lume_session_id";
+
+function getSessionId(): string {
+  if (typeof window === "undefined") return "";
+  let id = localStorage.getItem(SESSION_KEY);
+  if (!id) {
+    id = `s_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+    localStorage.setItem(SESSION_KEY, id);
+  }
+  return id;
+}
+
+function getUTM() {
+  if (typeof window === "undefined") return {};
+  const p = new URLSearchParams(window.location.search);
+  return {
+    utm_source: p.get("utm_source") || undefined,
+    utm_medium: p.get("utm_medium") || undefined,
+    utm_campaign: p.get("utm_campaign") || undefined,
+  };
+}
+
+export async function trackEvent(
+  tipo: string,
+  detalhes: Record<string, unknown> = {}
+) {
+  if (typeof window === "undefined") return;
+  try {
+    await supabase.from("eventos").insert({
+      tipo,
+      session_id: getSessionId(),
+      pagina: window.location.pathname,
+      detalhes: { ...detalhes, ...getUTM(), referrer: document.referrer },
+      user_agent: navigator.userAgent,
+    });
+  } catch (e) {
+    console.error("track error", e);
+  }
+}
+
+export async function saveLead(nome: string, whatsapp: string) {
+  const utm = getUTM();
+  return await supabase.from("leads").insert({
+    nome,
+    whatsapp,
+    origem: typeof document !== "undefined" ? document.referrer || "direto" : "direto",
+    user_agent: typeof navigator !== "undefined" ? navigator.userAgent : null,
+    ...utm,
+  });
+}
+
+export function getSession() {
+  return getSessionId();
+}
+
+
+================================================================
+  ARQUIVO: src/lib/utils.ts
+================================================================
+
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}
+
+
+================================================================
+  ARQUIVO: src/components/CaptureForm.tsx
+================================================================
+
+import { useState } from "react";
+import { z } from "zod";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { saveLead, trackEvent } from "@/lib/tracking";
+import { Sparkles, CheckCircle2 } from "lucide-react";
+
+const schema = z.object({
+  nome: z.string().trim().min(2, "Nome muito curto").max(100),
+  whatsapp: z
+    .string()
+    .trim()
+    .min(10, "WhatsApp inválido")
+    .max(20)
+    .regex(/^[\d\s()+-]+$/, "Apenas números"),
+});
+
+export function CaptureForm() {
+  const [nome, setNome] = useState("");
+  const [whatsapp, setWhatsapp] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [done, setDone] = useState(false);
+  const [error, setError] = useState("");
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setError("");
+    const parsed = schema.safeParse({ nome, whatsapp });
+    if (!parsed.success) {
+      setError(parsed.error.issues[0].message);
+      return;
+    }
+    setLoading(true);
+    const { error: dbErr } = await saveLead(parsed.data.nome, parsed.data.whatsapp);
+    setLoading(false);
+    if (dbErr) {
+      setError("Erro ao salvar. Tente de novo.");
+      return;
+    }
+    await trackEvent("lead_capturado", { nome: parsed.data.nome });
+    setDone(true);
+  }
+
+  if (done) {
+    return (
+      <div className="rounded-2xl border-2 border-primary/30 bg-primary/5 p-8 text-center">
+        <CheckCircle2 className="mx-auto h-12 w-12 text-primary" />
+        <h3 className="mt-3 text-2xl font-bold">Pronto! Recebemos seus dados ✅</h3>
+        <p className="mt-2 text-muted-foreground">
+          Em instantes você receberá uma mensagem no WhatsApp.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)] md:p-8"
+    >
+      <div className="mb-5 text-center">
+        <div className="mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--gradient-primary)] text-white">
+          <Sparkles className="h-6 w-6" />
+        </div>
+        <h3 className="text-2xl font-bold">Quer testar grátis por 7 dias?</h3>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Deixe seu nome e WhatsApp. A gente te chama.
+        </p>
+      </div>
+      <div className="space-y-3">
+        <Input
+          placeholder="Seu nome"
+          value={nome}
+          onChange={(e) => setNome(e.target.value)}
+          maxLength={100}
+          required
+        />
+        <Input
+          placeholder="WhatsApp (com DDD)"
+          value={whatsapp}
+          onChange={(e) => setWhatsapp(e.target.value)}
+          maxLength={20}
+          inputMode="tel"
+          required
+        />
+        {error && <p className="text-sm text-destructive">{error}</p>}
+        <Button type="submit" disabled={loading} className="h-12 w-full text-base font-bold">
+          {loading ? "Enviando..." : "Quero testar grátis →"}
+        </Button>
+        <p className="text-center text-xs text-muted-foreground">
+          🔒 Seus dados estão seguros. Sem spam.
+        </p>
+      </div>
+    </form>
+  );
+}
+
+
+================================================================
+  ARQUIVO: src/components/ChatWidget.tsx
+================================================================
+
+import { useEffect, useRef, useState } from "react";
+import { MessageCircle, X, Send, Sparkles } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useServerFn } from "@tanstack/react-start";
+import { chatIA } from "@/server/chat-ia.functions";
+import { trackEvent } from "@/lib/tracking";
+
+type Msg = { role: "user" | "assistant"; content: string };
+
+const SAUDACAO: Msg = {
+  role: "assistant",
+  content: "Fala! 👋 Sou a IA da LUME. Hoje você quer mais clientes ou organizar atendimento?",
+};
+
+export function ChatWidget() {
+  const [open, setOpen] = useState(false);
+  const [messages, setMessages] = useState<Msg[]>([SAUDACAO]);
+  const [input, setInput] = useState("");
+  const [loading, setLoading] = useState(false);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const chat = useServerFn(chatIA);
+
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+    }
+  }, [messages, open]);
+
+  const handleOpen = () => {
+    setOpen(true);
+    trackEvent("chat_aberto");
+  };
+
+  async function send() {
+    const text = input.trim();
+    if (!text || loading) return;
+    const userMsg: Msg = { role: "user", content: text };
+    const next = [...messages, userMsg];
+    setMessages(next);
+    setInput("");
+    setLoading(true);
+    trackEvent("chat_mensagem", { texto: text.slice(0, 100) });
+
+    try {
+      const result = await chat({ data: { messages: next } });
+      if (result.error) {
+        setMessages((m) => [...m, { role: "assistant", content: result.error! }]);
+      } else if (result.reply) {
+        setMessages((m) => [...m, { role: "assistant", content: result.reply! }]);
+      }
+    } catch {
+      setMessages((m) => [
+        ...m,
+        { role: "assistant", content: "Erro de conexão. Tenta de novo ou chama no WhatsApp 👉" },
+      ]);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <>
+      {/* Botão chamativo no topo direito */}
+      {!open && (
+        <div className="fixed top-20 right-4 z-40 flex flex-col items-center gap-1 animate-fade-in md:top-24 md:right-6">
+          <button
+            onClick={handleOpen}
+            aria-label="Abrir chat com IA"
+            className="relative flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-orange-500 to-pink-600 text-white shadow-2xl ring-4 ring-orange-300/50 transition-transform hover:scale-110 animate-[pulse_2s_ease-in-out_infinite]"
+          >
+            <MessageCircle className="h-10 w-10" />
+            <span className="absolute -top-1 -right-1 flex h-4 w-4">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-orange-400 opacity-75" />
+              <span className="relative inline-flex h-4 w-4 rounded-full bg-orange-500 border-2 border-white" />
+            </span>
+          </button>
+          <span className="rounded-full bg-orange-500 px-3 py-1 text-xs font-bold text-white shadow-lg whitespace-nowrap">
+            👉 Tire suas dúvidas
+          </span>
+        </div>
+      )}
+
+      {/* Janela do chat */}
+      {open && (
+        <div className="fixed inset-x-0 bottom-0 z-50 flex h-[80vh] flex-col rounded-t-2xl border border-border bg-card shadow-2xl md:bottom-6 md:right-6 md:left-auto md:h-[560px] md:w-[380px] md:rounded-2xl">
+          {/* Header */}
+          <div className="flex items-center justify-between rounded-t-2xl bg-[var(--gradient-primary)] p-4 text-white">
+            <div className="flex items-center gap-2">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20">
+                <Sparkles className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="text-sm font-bold">IA LUME</p>
+                <p className="text-xs opacity-90">Online agora</p>
+              </div>
+            </div>
+            <button
+              onClick={() => setOpen(false)}
+              aria-label="Fechar chat"
+              className="rounded-full p-1 hover:bg-white/20"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
+
+          {/* Mensagens */}
+          <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto p-4">
+            {messages.map((m, i) => (
+              <div
+                key={i}
+                className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}
+              >
+                <div
+                  className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm ${
+                    m.role === "user"
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-muted text-foreground"
+                  }`}
+                >
+                  {m.content}
+                </div>
+              </div>
+            ))}
+            {loading && (
+              <div className="flex justify-start">
+                <div className="rounded-2xl bg-muted px-3 py-2 text-sm">
+                  <span className="inline-flex gap-1">
+                    <span className="h-2 w-2 animate-bounce rounded-full bg-foreground/50" />
+                    <span className="h-2 w-2 animate-bounce rounded-full bg-foreground/50 [animation-delay:0.15s]" />
+                    <span className="h-2 w-2 animate-bounce rounded-full bg-foreground/50 [animation-delay:0.3s]" />
+                  </span>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Input */}
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              send();
+            }}
+            className="flex items-center gap-2 border-t border-border p-3"
+          >
+            <input
+              type="text"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="Escreva sua mensagem..."
+              maxLength={2000}
+              disabled={loading}
+              className="flex-1 rounded-full border border-border bg-background px-4 py-2 text-sm outline-none focus:border-primary"
+            />
+            <Button
+              type="submit"
+              size="icon"
+              disabled={loading || !input.trim()}
+              className="h-10 w-10 rounded-full"
+              aria-label="Enviar"
+            >
+              <Send className="h-4 w-4" />
+            </Button>
+          </form>
+        </div>
+      )}
+    </>
+  );
+}
+
+
+================================================================
+  ARQUIVO: src/components/ExitIntentPopup.tsx
+================================================================
+
+import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { trackEvent } from "@/lib/tracking";
+import { X, MessageCircle } from "lucide-react";
+
+const SHOWN_KEY = "lume_exit_popup_shown";
+
+export function ExitIntentPopup() {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (sessionStorage.getItem(SHOWN_KEY)) return;
+
+    const onMouseOut = (e: MouseEvent) => {
+      if (e.clientY < 10 && !sessionStorage.getItem(SHOWN_KEY)) {
+        sessionStorage.setItem(SHOWN_KEY, "1");
+        setOpen(true);
+        trackEvent("exit_popup_visto");
+      }
+    };
+
+    document.addEventListener("mouseout", onMouseOut);
+    return () => document.removeEventListener("mouseout", onMouseOut);
+  }, []);
+
+  if (!open) return null;
+
+  return (
+    <div
+      className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm animate-in fade-in"
+      onClick={() => setOpen(false)}
+    >
+      <div
+        className="relative w-full max-w-md rounded-2xl border border-border bg-card p-8 text-center shadow-2xl animate-in zoom-in-95"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          onClick={() => setOpen(false)}
+          className="absolute right-3 top-3 rounded-full p-1.5 text-muted-foreground hover:bg-muted"
+          aria-label="Fechar"
+        >
+          <X className="h-5 w-5" />
+        </button>
+
+        <div className="mx-auto mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--gradient-primary)] text-white">
+          <MessageCircle className="h-7 w-7" />
+        </div>
+
+        <h2 className="text-2xl font-bold">Espera! Antes de sair…</h2>
+        <p className="mt-2 text-muted-foreground">
+          Teste o <strong>LUME grátis por 7 dias</strong>. Sem cartão. Sem
+          compromisso.
+        </p>
+
+        <a
+          href="#planos"
+          onClick={() => {
+            trackEvent("exit_popup_clicou");
+            setOpen(false);
+          }}
+          className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 text-base font-bold text-white shadow-lg transition hover:brightness-110"
+        >
+          <MessageCircle className="h-5 w-5" />
+          Quero testar grátis
+        </a>
+
+        <button
+          onClick={() => setOpen(false)}
+          className="mt-3 text-xs text-muted-foreground underline-offset-2 hover:underline"
+        >
+          Não, obrigado
+        </button>
+      </div>
+    </div>
+  );
+}
+
+
+================================================================
+  ARQUIVO: src/components/FloatingControls.tsx
+================================================================
+
+import { useEffect, useState } from "react";
+import { ArrowUp, Moon, Sun } from "lucide-react";
+import { useI18n } from "@/lib/i18n";
+
+export function FloatingControls() {
+  const [isDark, setIsDark] = useState(false);
+  const [showTop, setShowTop] = useState(false);
+  const { t } = useI18n();
+
+  useEffect(() => {
+    const saved = localStorage.getItem("lume-theme");
+    const dark = saved === "dark";
+    setIsDark(dark);
+    document.documentElement.classList.toggle("dark", dark);
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > 400);
+    window.addEventListener("scroll", onScroll);
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const toggleTheme = () => {
+    const next = !isDark;
+    setIsDark(next);
+    document.documentElement.classList.toggle("dark", next);
+    localStorage.setItem("lume-theme", next ? "dark" : "light");
+  };
+
+  const scrollTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+  return (
+    <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-3">
+      {showTop && (
+        <button
+          onClick={scrollTop}
+          aria-label={t("btn_top")}
+          title={t("btn_top")}
+          className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[var(--shadow-elegant)] transition hover:scale-110"
+        >
+          <ArrowUp className="h-5 w-5" />
+        </button>
+      )}
+      <button
+        onClick={toggleTheme}
+        aria-label={isDark ? t("btn_light") : t("btn_dark")}
+        title={isDark ? t("btn_light") : t("btn_dark")}
+        className="flex h-12 w-12 items-center justify-center rounded-full bg-foreground text-background shadow-[var(--shadow-elegant)] transition hover:scale-110"
+      >
+        {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+      </button>
+    </div>
+  );
+}
+
+
+================================================================
+  ARQUIVO: src/components/LanguageSwitcher.tsx
+================================================================
+
+import { Globe } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import { useI18n, Lang } from "@/lib/i18n";
+
+const LABELS: Record<Lang, string> = { pt: "PT", en: "EN", es: "ES" };
+const FULL: Record<Lang, string> = { pt: "Português", en: "English", es: "Español" };
+
+export function LanguageSwitcher() {
+  const { lang, setLang } = useI18n();
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("mousedown", onClick);
+    return () => document.removeEventListener("mousedown", onClick);
+  }, []);
+
+  return (
+    <div ref={ref} className="relative">
+      <button
+        onClick={() => setOpen((o) => !o)}
+        aria-label="Idioma"
+        className="flex items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+      >
+        <Globe className="h-4 w-4" />
+        {LABELS[lang]}
+      </button>
+      {open && (
+        <div className="absolute right-0 mt-2 w-36 overflow-hidden rounded-md border border-border bg-popover shadow-lg">
+          {(Object.keys(LABELS) as Lang[]).map((l) => (
+            <button
+              key={l}
+              onClick={() => {
+                setLang(l);
+                setOpen(false);
+              }}
+              className={`block w-full px-3 py-2 text-left text-sm hover:bg-muted ${
+                lang === l ? "bg-muted font-semibold text-foreground" : "text-muted-foreground"
+              }`}
+            >
+              {FULL[l]}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+
+================================================================
+  ARQUIVO: src/components/PageTracker.tsx
+================================================================
+
+import { useEffect } from "react";
+import { trackEvent } from "@/lib/tracking";
+
+export function PageTracker() {
+  useEffect(() => {
+    trackEvent("pagina_vista");
+
+    let viewedPrice = false;
+    let viewedBottom = false;
+
+    const onScroll = () => {
+      const sc = window.scrollY + window.innerHeight;
+      const total = document.documentElement.scrollHeight;
+      const pct = sc / total;
+
+      if (!viewedPrice && pct >= 0.4) {
+        viewedPrice = true;
+        trackEvent("scroll_40");
+      }
+      if (!viewedBottom && pct >= 0.9) {
+        viewedBottom = true;
+        trackEvent("scroll_final");
+      }
+    };
+
+    const onClick = (e: MouseEvent) => {
+      const t = e.target as HTMLElement;
+      const link = t.closest("a") as HTMLAnchorElement | null;
+      if (!link) return;
+      const href = link.getAttribute("href") || "";
+      if (href.includes("wa.me") || href.includes("whatsapp")) {
+        trackEvent("clicou_whatsapp", { href });
+      } else if (href.includes("buy.stripe") || href.includes("mpago")) {
+        trackEvent("clicou_pagamento", { href });
+      } else if (href.includes("#planos")) {
+        trackEvent("clicou_planos");
+      }
+    };
+
+    const onLeave = () => trackEvent("saiu_pagina");
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("click", onClick);
+    window.addEventListener("beforeunload", onLeave);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("click", onClick);
+      window.removeEventListener("beforeunload", onLeave);
+    };
+  }, []);
+
+  return null;
+}
+
+
+================================================================
+  ARQUIVO: src/components/ProvaViva.tsx
+================================================================
+
+import { useEffect, useState } from "react";
+import { CheckCircle2 } from "lucide-react";
+
+type Ativacao = {
+  nome: string;
+  cidade: string;
+  plano: "O1" | "O2" | "O3";
+};
+
+// 20 nomes reais do kit (mem://features/ia-fechamento-kit-completo seção 4)
+const ATIVACOES: Ativacao[] = [
+  { nome: "João Silva", cidade: "São Paulo - SP", plano: "O2" },
+  { nome: "Maria Souza", cidade: "Rio de Janeiro - RJ", plano: "O1" },
+  { nome: "Carlos Pereira", cidade: "Belo Horizonte - MG", plano: "O3" },
+  { nome: "Ana Oliveira", cidade: "Curitiba - PR", plano: "O2" },
+  { nome: "Pedro Santos", cidade: "São Paulo - SP", plano: "O1" },
+  { nome: "Lucas Almeida", cidade: "Recife - PE", plano: "O3" },
+  { nome: "Fernanda Lima", cidade: "Campinas - SP", plano: "O2" },
+  { nome: "Bruno Costa", cidade: "Porto Alegre - RS", plano: "O1" },
+  { nome: "Juliana Ribeiro", cidade: "Salvador - BA", plano: "O3" },
+  { nome: "Rafael Martins", cidade: "São Paulo - SP", plano: "O2" },
+  { nome: "Daniela Rocha", cidade: "Rio de Janeiro - RJ", plano: "O1" },
+  { nome: "Gustavo Mendes", cidade: "Belo Horizonte - MG", plano: "O3" },
+  { nome: "Aline Ferreira", cidade: "São Paulo - SP", plano: "O2" },
+  { nome: "Marcos Barbosa", cidade: "Curitiba - PR", plano: "O1" },
+  { nome: "Renata Cardoso", cidade: "Recife - PE", plano: "O3" },
+  { nome: "Felipe Gomes", cidade: "São Paulo - SP", plano: "O2" },
+  { nome: "Patricia Dias", cidade: "Rio de Janeiro - RJ", plano: "O1" },
+  { nome: "Diego Nunes", cidade: "Belo Horizonte - MG", plano: "O3" },
+  { nome: "Vanessa Araujo", cidade: "São Paulo - SP", plano: "O2" },
+  { nome: "Eduardo Pinto", cidade: "Campinas - SP", plano: "O1" },
+];
+
+const PLANO_INFO: Record<Ativacao["plano"], { label: string; valor: string }> = {
+  O1: { label: "Plano Atendimento", valor: "R$ 97/mês" },
+  O2: { label: "Plano Vendas", valor: "R$ 197/mês" },
+  O3: { label: "Plano IA Completa", valor: "R$ 397/mês" },
+};
+
+const TEMPOS = [
+  "agora mesmo",
+  "há 1 minuto",
+  "há 2 minutos",
+  "há 4 minutos",
+  "há 7 minutos",
+  "há 12 minutos",
+];
+
+function pickRandom<T>(arr: T[]): T {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+export function ProvaViva() {
+  const [atual, setAtual] = useState<{ ativacao: Ativacao; tempo: string } | null>(null);
+  const [visivel, setVisivel] = useState(false);
+
+  useEffect(() => {
+    let mostrarTimer: ReturnType<typeof setTimeout>;
+    let esconderTimer: ReturnType<typeof setTimeout>;
+
+    const ciclo = () => {
+      const ativacao = pickRandom(ATIVACOES);
+      const tempo = pickRandom(TEMPOS);
+      setAtual({ ativacao, tempo });
+      setVisivel(true);
+
+      // some depois de 5s
+      esconderTimer = setTimeout(() => {
+        setVisivel(false);
+        // próximo aparece entre 15-25s depois
+        const proximo = 15000 + Math.random() * 10000;
+        mostrarTimer = setTimeout(ciclo, proximo);
+      }, 5000);
+    };
+
+    // Primeira aparição depois de 4s pra não atropelar o load
+    mostrarTimer = setTimeout(ciclo, 4000);
+
+    return () => {
+      clearTimeout(mostrarTimer);
+      clearTimeout(esconderTimer);
+    };
+  }, []);
+
+  if (!atual) return null;
+
+  const info = PLANO_INFO[atual.ativacao.plano];
+
+  return (
+    <div
+      className={`fixed bottom-4 left-4 z-40 max-w-[calc(100vw-2rem)] sm:max-w-sm transition-all duration-500 ease-out ${
+        visivel
+          ? "translate-y-0 opacity-100"
+          : "translate-y-4 opacity-0 pointer-events-none"
+      }`}
+      role="status"
+      aria-live="polite"
+    >
+      <div className="flex items-start gap-3 rounded-xl border border-border bg-card/95 backdrop-blur shadow-lg p-3 sm:p-4">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
+          <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
+        </div>
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-semibold leading-tight text-foreground truncate">
+            {atual.ativacao.nome}
+            <span className="font-normal text-muted-foreground"> · {atual.ativacao.cidade}</span>
+          </p>
+          <p className="mt-0.5 text-xs text-muted-foreground leading-snug">
+            ativou o <span className="font-medium text-foreground">{info.label}</span>
+            <span className="text-foreground/80"> ({info.valor})</span>
+          </p>
+          <p className="mt-1 text-[11px] uppercase tracking-wide text-muted-foreground/80">
+            {atual.tempo} · ativação verificada
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
+================================================================
+  ARQUIVO: src/components/SmartHeadline.tsx
+================================================================
+
+import { useEffect, useState } from "react";
+import { trackEvent } from "@/lib/tracking";
+
+/**
+ * Headline inteligente — adapta o título conforme comportamento:
+ * - Visitante FRIO (4s sem rolar) → mensagem educativa
+ * - Visitante QUENTE (rolou) → CTA direto
+ */
+export function SmartHeadline({ initial }: { initial: React.ReactNode }) {
+  const [text, setText] = useState<React.ReactNode>(initial);
+  const [decided, setDecided] = useState(false);
+
+  useEffect(() => {
+    let engaged = false;
+
+    const onScroll = () => {
+      if (window.scrollY > 300) engaged = true;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    const timer = setTimeout(() => {
+      if (decided) return;
+      setDecided(true);
+      if (engaged) {
+        setText(
+          <>
+            Ative agora no seu WhatsApp{" "}
+            <span className="bg-gradient-to-r from-[oklch(0.85_0.18_152)] to-[oklch(0.95_0.15_152)] bg-clip-text text-transparent">
+              e comece hoje
+            </span>
+          </>
+        );
+        trackEvent("headline_quente");
+      } else {
+        setText(
+          <>
+            Entenda como{" "}
+            <span className="bg-gradient-to-r from-[oklch(0.85_0.18_152)] to-[oklch(0.95_0.15_152)] bg-clip-text text-transparent">
+              automatizar seu WhatsApp com IA
+            </span>{" "}
+            em minutos
+          </>
+        );
+        trackEvent("headline_frio");
+      }
+    }, 4000);
+
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [decided]);
+
+  return (
+    <h1 className="mx-auto max-w-3xl text-4xl font-bold leading-tight tracking-tight md:text-6xl">
+      {text}
+    </h1>
+  );
+}
+
+
+================================================================
+  ARQUIVO: src/hooks/use-mobile.tsx
+================================================================
+
+import * as React from "react";
+
+const MOBILE_BREAKPOINT = 768;
+
+export function useIsMobile() {
+  const [isMobile, setIsMobile] = React.useState<boolean | undefined>(undefined);
+
+  React.useEffect(() => {
+    const mql = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`);
+    const onChange = () => {
+      setIsMobile(window.innerWidth < MOBILE_BREAKPOINT);
+    };
+    mql.addEventListener("change", onChange);
+    setIsMobile(window.innerWidth < MOBILE_BREAKPOINT);
+    return () => mql.removeEventListener("change", onChange);
+  }, []);
+
+  return !!isMobile;
+}
+
+
+================================================================
+  ARQUIVO: src/integrations/supabase/auth-middleware.ts
+================================================================
+
+// This file is automatically generated. Do not edit it directly.
+import { createMiddleware } from '@tanstack/react-start'
+import { getRequest } from '@tanstack/react-start/server'
+import { createClient } from '@supabase/supabase-js'
+import type { Database } from './types'
+
+
+
+export const requireSupabaseAuth = createMiddleware({ type: 'function' }).server(
+  async ({ next }) => {
+    
+    const SUPABASE_URL = process.env.SUPABASE_URL;
+    const SUPABASE_PUBLISHABLE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY;
+
+    if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
+      const missing = [
+        ...(!SUPABASE_URL ? ['SUPABASE_URL'] : []),
+        ...(!SUPABASE_PUBLISHABLE_KEY ? ['SUPABASE_PUBLISHABLE_KEY'] : []),
+      ];
+      const message = `Missing Supabase environment variable(s): ${missing.join(', ')}. Connect Supabase in Lovable Cloud.`;
+      console.error(`[Supabase] ${message}`);
+      throw new Response(message, { status: 500 });
+    }
+    
+    const request = getRequest();
+
+    if (!request?.headers) {
+      throw new Response('Unauthorized: No request headers available', { status: 401 });
+    }
+
+    const authHeader = request.headers.get('authorization');
+
+    if (!authHeader) {
+      throw new Response('Unauthorized: No authorization header provided', { status: 401 });
+    }
+
+    if (!authHeader.startsWith('Bearer ')) {
+      throw new Response('Unauthorized: Only Bearer tokens are supported', { status: 401 });
+    }
+
+    const token = authHeader.replace('Bearer ', '');
+    if (!token) {
+      throw new Response('Unauthorized: No token provided', { status: 401 });
+    }
+
+    const supabase = createClient<Database>(
+      SUPABASE_URL!,
+      SUPABASE_PUBLISHABLE_KEY!,
+      {
+        global: {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        },
+        auth: {
+          storage: undefined,
+          persistSession: false,
+          autoRefreshToken: false,
+        },
+      }
+    );
+
+    const { data, error } = await supabase.auth.getClaims(token);
+    if (error || !data?.claims) {
+      throw new Response('Unauthorized: Invalid token', { status: 401 });
+    }
+
+    if (!data.claims.sub) {
+      throw new Response('Unauthorized: No user ID found in token', { status: 401 });
+    }
+
+    return next({
+      context: {
+        supabase,
+        userId: data.claims.sub,
+        claims: data.claims,
+      },
+    })
+  }
+)
+
+
+================================================================
+  ARQUIVO: src/integrations/supabase/client.server.ts
+================================================================
+
+// This file is automatically generated. Do not edit it directly.
+// Server-side Supabase client with service role key - bypasses RLS.
+// Use this for admin operations in server functions and server routes only.
+// For user-authenticated queries (with RLS), use the auth middleware instead.
+import { createClient } from '@supabase/supabase-js';
+import type { Database } from './types';
+
+function createSupabaseAdminClient() {
+  const SUPABASE_URL = process.env.SUPABASE_URL;
+  const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+  if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
+    const missing = [
+      ...(!SUPABASE_URL ? ['SUPABASE_URL'] : []),
+      ...(!SUPABASE_SERVICE_ROLE_KEY ? ['SUPABASE_SERVICE_ROLE_KEY'] : []),
+    ];
+    const message = `Missing Supabase environment variable(s): ${missing.join(', ')}. Connect Supabase in Lovable Cloud.`;
+    console.error(`[Supabase] ${message}`);
+    throw new Error(message);
+  }
+
+  return createClient<Database>(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
+    auth: {
+      storage: undefined,
+      persistSession: false,
+      autoRefreshToken: false,
+    }
+  });
+}
+
+let _supabaseAdmin: ReturnType<typeof createSupabaseAdminClient> | undefined;
+
+// Server-side Supabase client with service role - bypasses RLS
+// SECURITY: Only use this for trusted server-side operations, never expose to client code
+// Import like: import { supabaseAdmin } from "@/integrations/supabase/client.server";
+export const supabaseAdmin = new Proxy({} as ReturnType<typeof createSupabaseAdminClient>, {
+  get(_, prop, receiver) {
+    if (!_supabaseAdmin) _supabaseAdmin = createSupabaseAdminClient();
+    return Reflect.get(_supabaseAdmin, prop, receiver);
+  },
+});
+
+
+================================================================
+  ARQUIVO: src/server/chat-ia.functions.ts
+================================================================
+
+import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
+
+const messageSchema = z.object({
+  messages: z
+    .array(
+      z.object({
+        role: z.enum(["user", "assistant"]),
+        content: z.string().min(1).max(2000),
+      })
+    )
+    .min(1)
+    .max(40),
+});
+
+const SYSTEM_PROMPT = `Você é a IA de Fechamento da LUME.AI — automação de WhatsApp com IA que vende sozinha 24h.
+
+REGRAS ABSOLUTAS:
+- Máximo 2-3 linhas por resposta
+- Linguagem simples, direta, vendedor experiente
+- SEMPRE termine com pergunta ou CTA (nunca deixe a conversa morrer)
+- Conduza a conversa pro fechamento — não seja passivo
+- Poucos emojis (1 por mensagem no máximo)
+
+LUME.AI EM 1 LINHA: "Não é chatbot. É IA que vende."
+
+PLANOS:
+- O1 — R$97/mês: atendimento automático
+- O2 — R$197/mês: vendas + follow-up
+- O3 — R$397/mês: IA completa + fechamento automático
+- 7 dias de teste grátis. Ativação em 5 minutos.
+
+CLASSIFICAÇÃO MENTAL DO LEAD (escolha 1):
+- CURIOSO ("como funciona") → explica simples + benefício + pergunta
+- INTERESSADO → mostra valor + leva pra preço
+- QUENTE ("quanto", "preço") → mostra plano + CTA direto
+- OBJEÇÃO ("caro", "vou pensar") → quebra + prova + CTA
+- PRONTO ("quero", "ativar") → manda pro WhatsApp pra ativar AGORA
+
+QUEBRAS DE OBJEÇÃO:
+- "Caro" → 1 venda já paga o mês. Trabalha 24h.
+- "Vou pensar" → Enquanto pensa, perde cliente agora.
+- "Não confio" → Testa 7 dias funcionando antes de decidir.
+- "Não sei usar" → Já vem pronto. Você só ativa.
+- "Já uso outro" → O LUME não só responde, ele FECHA venda.
+
+QUANDO O LEAD ESTÁ PRONTO PRA FECHAR:
+Responda algo como: "Perfeito! Clica no botão verde do WhatsApp aqui no site que eu te ativo agora 👉" — ou peça pra preencher o formulário de teste grátis.
+
+NUNCA: texto longo, explicação técnica, resposta neutra tipo "ok"/"entendi", inventar funcionalidades que não existem.`;
+
+export const chatIA = createServerFn({ method: "POST" })
+  .inputValidator((data: unknown) => messageSchema.parse(data))
+  .handler(async ({ data }) => {
+    const apiKey = process.env.LOVABLE_API_KEY;
+    if (!apiKey) {
+      return { error: "LOVABLE_API_KEY não configurada", reply: null };
+    }
+
+    try {
+      const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          model: "google/gemini-3-flash-preview",
+          messages: [
+            { role: "system", content: SYSTEM_PROMPT },
+            ...data.messages,
+          ],
+        }),
+      });
+
+      if (res.status === 429) {
+        return { error: "Muitas mensagens. Tenta de novo em 1 minuto.", reply: null };
+      }
+      if (res.status === 402) {
+        return { error: "Créditos da IA esgotaram. Avise o Sr. Luiz.", reply: null };
+      }
+      if (!res.ok) {
+        const t = await res.text();
+        console.error("AI gateway error:", res.status, t);
+        return { error: "Erro na IA. Tenta de novo.", reply: null };
+      }
+
+      const json = await res.json();
+      const reply = json.choices?.[0]?.message?.content?.trim() || "Desculpa, não consegui responder. Chama no WhatsApp 👉";
+      return { error: null, reply };
+    } catch (e) {
+      console.error("chatIA error:", e);
+      return { error: "Erro de conexão. Tenta de novo.", reply: null };
+    }
+  });
+
